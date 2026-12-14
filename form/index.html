@@ -192,9 +192,9 @@
     <label class="chk"><input type="checkbox" id="c1"><span>我已確認除毛禁忌事項<br><a href="#" class="see" data-img="img/contra.jpg" data-for="c1">查看說明</a></span></label>
     <label class="chk"><input type="checkbox" id="c2"><span>我已確認除毛前確認事項<br><a href="#" id="c2link" class="see" data-img="img/check_f.jpg" data-for="c2">查看說明</a></span></label>
     <div class="links" id="linksF"><span id="shaveF">☆除毛前「安全的刮毛方式」教學 👉 <a href="https://bit.ly/TTShaveC" target="_blank" rel="noopener">查看</a><br></span>
-      ☆VIO部位除毛教學 👉 <a href="https://bit.ly/VIOshaveC" target="_blank" rel="noopener">查看</a></div>
+      <span id="vioF">☆VIO部位除毛教學 👉 <a href="https://bit.ly/VIOshaveC" target="_blank" rel="noopener">查看</a></span></div>
     <div class="warn" id="warnF" style="display:none">※生理期、懷孕期和哺乳期女性不得進行VIO除毛</div>
-    <div class="warn hot" id="warnM" style="display:none">⚠️ VBO的O部位由本店協助刮毛，<b>請您於來店前自行刮除V與B部位的毛髮</b>即可。<br>☆除毛前「安全的刮毛方式」教學 👉 <a href="https://bit.ly/TTShaveC" target="_blank" rel="noopener">查看</a><br><br>🪒 若無法自行刮除VB部位的毛髮，<b>可另外加價 500 元，由店內協助刮毛。如需店內協助VB部位刮毛</b>。</div>
+    <div class="warn hot" id="warnM" style="display:none">⚠️ VBO的O部位由本店協助刮毛，<b>請您於來店前自行刮除V與B部位的毛髮</b>即可。<br><br>🪒 若無法自行刮除VB部位的毛髮，<b>可另外加價 500 元，由店內協助刮毛。如需店內協助VB部位刮毛</b>。</div>
   </div>
 
   <div class="card" id="shaveCard" style="display:none">
@@ -303,7 +303,9 @@ function setMenu(g) {
   $('menuM').style.display = M ? '' : 'none';
   $('menuF').style.display = M ? 'none' : '';
   $('c2link').setAttribute('data-img', M ? 'img/check_m.jpg' : 'img/check_f.jpg');
-  $('linksF').style.display = M ? 'none' : '';   // 男性は刮毛の教學を上の案内の中に出し、VIOの教學は出さない（2026-12-14）
+  // 2026-12-14 まるちゃん「なんで剃毛がないの？」＝男性で行ごと隠していたため、VBO以外を選んだ男性に刮毛の教學が出ていなかった。
+  //   → 刮毛の教學は男女とも出す。男性はVIOの教學だけ出さない。
+  $('vioF').style.display = M ? 'none' : '';
   $('shaveLbl').textContent = '需要店家協助' + (M ? 'VB' : 'VI') + '部位的刮毛嗎？（+500 元）';
   document.querySelectorAll('.chips[data-k=menu] .chip.on').forEach(function (x) { x.classList.remove('on'); });
   st.menu = [];
