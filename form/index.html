@@ -203,6 +203,24 @@
     </div>
   </div>
 
+  <!-- 2026-12-14 まるちゃん「ひげ選んだら、全部・ABCDの選択とそのABCDの部位表リンク」＝鬍鬚を選んだ時だけ出す -->
+  <div class="card" id="higeCard" style="display:none">
+    <div class="shaveQ">請選擇鬍鬚除毛的範圍 <span class="req">必填</span></div>
+    <div class="chips" data-k="hige">
+      <div class="chip">全部（A〜D）</div><div class="chip">A 臉頰・鬢角</div><div class="chip">B 鼻子下方</div>
+      <div class="chip">C 下巴</div><div class="chip">D 下巴以下</div>
+    </div>
+    <div class="links">☆鬍鬚範圍圖・價格 👉 <a href="https://bit.ly/BeardC" target="_blank" rel="noopener">查看</a></div>
+  </div>
+
+  <!-- 2026-12-14 まるちゃん「足か何か180cm以上だと云々があったよね」＝全腿＋200元・全身＋800元（料金表）。全腿・全身を選んだ時だけ出す -->
+  <div class="card" id="tallCard" style="display:none">
+    <div class="shaveQ">身高是否180公分以上？<span id="tallLbl"></span> <span class="req">必填</span></div>
+    <div class="chips" data-k="tall" data-single>
+      <div class="chip">是</div><div class="chip">否</div>
+    </div>
+  </div>
+
   <div class="card">
     <div class="lbl">居住城市 <span class="req">必填</span></div>
     <div class="chips" data-k="city" data-single>
@@ -249,7 +267,7 @@ var TOKEN = (location.search.match(/[?&]t=([a-z0-9]{12})(?:&|$)/) || [])[1] || '
 var WD = ['日', '一', '二', '三', '四', '五', '六'];
 var CLOSED = [0, 1];   // 週日・週一公休（共通\business_day.py と同じ）
 var $ = function (id) { return document.getElementById(id); };
-var st = { gender: [], age: [], menu: [], shave: [], city: [], src: [] };
+var st = { gender: [], age: [], menu: [], shave: [], hige: [], tall: [], city: [], src: [] };
 
 if (!TOKEN) {
   $('form').style.display = 'none'; $('foot').style.display = 'none'; $('bad').style.display = '';
@@ -321,6 +339,15 @@ document.querySelectorAll('.chips').forEach(function (g) {
         if (k === 'gender') setMenu(v);
       } else {
         c.classList.toggle('on');
+        if (k === 'hige') {
+          var hs = document.querySelectorAll('.chips[data-k=hige] .chip'), all = hs[0];
+          if (c === all) { if (c.classList.contains('on')) for (var i = 1; i < hs.length; i++) hs[i].classList.remove('on'); }
+          else {
+            all.classList.remove('on');
+            var n = 0; for (var j = 1; j < hs.length; j++) if (hs[j].classList.contains('on')) n++;
+            if (n === 4) { for (var q = 1; q < hs.length; q++) hs[q].classList.remove('on'); all.classList.add('on'); }
+          }
+        }
         if (k === 'menu') moreLabel();
         st[k] = Array.prototype.map.call(document.querySelectorAll('.chips[data-k=' + k + '] .chip.on'), function (x) { return x.textContent; });
       }
@@ -337,11 +364,17 @@ function dateInfo() {
   var y = yearOf(m), d = new Date(y, m - 1, x), v = y + '-' + pad(m) + '-' + pad(x), p = v.split('-');
   return { iso: v, label: (+p[1]) + '/' + (+p[2]) + '（' + WD[d.getDay()] + '）', closed: CLOSED.indexOf(d.getDay()) >= 0 };
 }
+function higeOf() {   // 「全部」か、選んだ記号をつなげた物（例：BC）。未選択は空
+  if (!st.hige.length) return '';
+  if (st.hige.some(function (x) { return x.indexOf('全部') === 0; })) return '全部';
+  return st.hige.map(function (x) { return x.charAt(0); }).sort().join('');
+}
+function clearK(k) { st[k] = []; document.querySelectorAll('.chips[data-k=' + k + '] .chip.on').forEach(function (x) { x.classList.remove('on'); }); }
 function data() {
   var di = dateInfo();
   return {
     name: $('name').value.trim(), gender: st.gender[0] || '', age: st.age[0] || '', phone: $('phone').value.replace(/\D/g, ''),
-    menu: st.menu.slice(), shave: st.shave[0] || '', memo: $('memo').value.trim(),
+    menu: st.menu.map(function (x) { return x === '鬍鬚' ? '鬍鬚' + higeOf() : x; }), shave: st.shave[0] || '', tall: st.tall[0] || '', memo: $('memo').value.trim(),
     date: di ? di.iso : '', time: tmVal(),
     city: st.city[0] || '', src: st.src[0] || '', c1: $('c1').checked, c2: $('c2').checked
   };
@@ -365,9 +398,16 @@ function upd() {
     st.shave = []; document.querySelectorAll('.chips[data-k=shave] .chip.on').forEach(function (x) { x.classList.remove('on'); });
     f.shave = '';
   }
+  var hige = st.menu.indexOf('鬍鬚') >= 0, leg = st.menu.indexOf('全腿') >= 0, body = st.menu.indexOf('全身') >= 0, tall = leg || body;
+  $('higeCard').style.display = hige ? '' : 'none';
+  $('tallCard').style.display = tall ? '' : 'none';
+  $('tallLbl').textContent = '（' + [leg ? '全腿 +200 元' : '', body ? '全身 +800 元' : ''].filter(Boolean).join('／') + '）';
+  if (!hige && st.hige.length) { clearK('hige'); f = data(); }
+  if (!tall && st.tall.length) { clearK('tall'); f = data(); }
   var svc = f.menu.join('+') + (f.shave === '需要' ? '+剃毛服務' : '');
   $('preview').textContent =
     '●姓名：' + f.name + '\n●性別：' + f.gender + '\n●年齡：' + f.age + (/\d/.test(f.age) ? '歲' : '') + '\n●手機號碼：' + f.phone + '\n●預約服務：' + svc +
+    (tall ? '\n●身高：' + (f.tall === '是' ? '180公分以上' : f.tall === '否' ? '未滿180公分' : '') : '') +
     (f.memo ? '\n●備註：' + f.memo : '') +
     '\n●預約日期：' + (di ? di.label : '') + '\n●預約時間：' + f.time + '\n●居住城市：' + f.city +
     '\n●如何知道本店？：' + f.src + '\n①除毛禁忌事項：' + (f.c1 ? '已確認' : '') + '\n②除毛前確認事項：' + (f.c2 ? '已確認' : '');
@@ -385,6 +425,8 @@ function upd() {
   else if (!f.time) miss.push([$('dm'), '請選擇預約時間']);
   if (!f.menu.length) miss.push([$('menuF'), '請選擇預約服務']);
   if (vio && !f.shave) miss.push([K('shave'), '請選擇是否需要協助刮毛']);
+  if (hige && !st.hige.length) miss.push([K('hige'), '請選擇鬍鬚除毛的範圍']);
+  if (tall && !f.tall) miss.push([K('tall'), '請選擇身高是否180公分以上']);
   if (!f.city) miss.push([K('city'), '請選擇居住城市']);
   if (!f.src) miss.push([K('src'), '請選擇如何知道本店']);
   if (!f.c1 && !f.c2) miss.push([$('c1'), '請查看說明並勾選兩項確認事項']);
