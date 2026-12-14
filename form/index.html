@@ -404,6 +404,7 @@ function upd() {
   var svc = f.menu.join('+') + (f.shave === '需要' ? '+剃毛服務' : '');
   $('preview').textContent =
     '●姓名：' + f.name + '\n●性別：' + f.gender + '\n●年齡：' + f.age + (/\d/.test(f.age) ? '歲' : '') + '\n●手機號碼：' + f.phone + '\n●預約服務：' + svc +
+    (vio && f.shave ? '\n●店內協助刮毛：' + f.shave : '') +   // 2026-12-14 まるちゃん「足して」＝不需要も出す
     (tall ? '\n●身高：' + (f.tall === '是' ? '180公分以上' : f.tall === '否' ? '未滿180公分' : '') : '') +
     (f.memo ? '\n●備註：' + f.memo : '') +
     '\n●預約日期：' + (di ? di.label : '') + '\n●預約時間：' + f.time + '\n●居住城市：' + f.city +
