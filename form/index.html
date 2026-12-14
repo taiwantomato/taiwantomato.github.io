@@ -130,7 +130,7 @@
     </div>
     <div class="err" id="dateErr">週日、週一為公休日，請選擇其他日期</div>
     <div class="tmrow" style="margin-top:10px"><div class="tmh">時間</div><div class="two tmsel">
-      <div><select id="oh"><option value=""></option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option><option>16</option><option>17</option><option>18</option><option>19</option><option>20</option><option>21</option></select><span>點</span></div>
+      <div><select id="oh"><option value=""></option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option><option>16</option><option>17</option><option>18</option><option>19</option><option>20</option></select><span>點</span></div>
       <div><select id="om"><option value=""></option><option>00</option><option>05</option><option>10</option><option>15</option><option>20</option><option>25</option><option>30</option><option>35</option><option>40</option><option>45</option><option>50</option><option>55</option></select><span>分</span></div>
     </div>
     </div>
@@ -465,7 +465,7 @@ function loadForm() {
   Object.keys(o.st).forEach(function (k) {
     if (k === 'gender') return;
     (o.st[k] || []).forEach(function (val) {
-      var box = k === 'menu' ? (g === '男' ? '#menuM ' : '#menuF ') : '';
+      var box = k === 'menu' ? (g === '女' ? '#menuF ' : '#menuM ') : '';   // 性別が空の時は男性の一覧（setMenu と同じ）
       Array.prototype.forEach.call(document.querySelectorAll(box + '.chips[data-k=' + k + '] .chip'), function (x) {
         if (x.textContent === val && !x.classList.contains('on')) x.click();
       });
