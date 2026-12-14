@@ -181,6 +181,24 @@
     </div>
   </div>
 
+  <!-- 2026-12-14 まるちゃん「ひげ選んだら、全部・ABCDの選択とそのABCDの部位表リンク」＝鬍鬚を選んだ時だけ出す -->
+  <div class="card" id="higeCard" style="display:none">
+    <div class="shaveQ">請選擇鬍鬚除毛的範圍 <span class="req">必填</span></div>
+    <div class="chips" data-k="hige">
+      <div class="chip">全部（A〜D）</div><div class="chip">A 臉頰・鬢角</div><div class="chip">B 鼻子下方</div>
+      <div class="chip">C 下巴</div><div class="chip">D 下巴以下</div>
+    </div>
+    <div class="links">☆鬍鬚範圍圖・價格 👉 <a href="https://bit.ly/BeardC" target="_blank" rel="noopener">查看</a></div>
+  </div>
+
+  <!-- 2026-12-14 まるちゃん「足か何か180cm以上だと云々があったよね」＝全腿＋200元・全身＋800元（料金表）。全腿・全身を選んだ時だけ出す -->
+  <div class="card" id="tallCard" style="display:none">
+    <div class="shaveQ">身高是否180公分以上？<span id="tallLbl"></span> <span class="req">必填</span></div>
+    <div class="chips" data-k="tall" data-single>
+      <div class="chip">是</div><div class="chip">否</div>
+    </div>
+  </div>
+
   <div class="card">
     <div class="lbl">其他部位・備註 <span class="opt">選填</span></div>
     <input type="text" id="memo" maxlength="40" placeholder="例：也想做臉部">
@@ -200,24 +218,6 @@
     <div class="shaveQ"><span id="shaveLbl">需要店家協助VB部位的刮毛嗎？（+500 元）</span> <span class="req">必填</span></div>
     <div class="chips" data-k="shave" data-single>
       <div class="chip plus500">需要</div><div class="chip">不需要</div>
-    </div>
-  </div>
-
-  <!-- 2026-12-14 まるちゃん「ひげ選んだら、全部・ABCDの選択とそのABCDの部位表リンク」＝鬍鬚を選んだ時だけ出す -->
-  <div class="card" id="higeCard" style="display:none">
-    <div class="shaveQ">請選擇鬍鬚除毛的範圍 <span class="req">必填</span></div>
-    <div class="chips" data-k="hige">
-      <div class="chip">全部（A〜D）</div><div class="chip">A 臉頰・鬢角</div><div class="chip">B 鼻子下方</div>
-      <div class="chip">C 下巴</div><div class="chip">D 下巴以下</div>
-    </div>
-    <div class="links">☆鬍鬚範圍圖・價格 👉 <a href="https://bit.ly/BeardC" target="_blank" rel="noopener">查看</a></div>
-  </div>
-
-  <!-- 2026-12-14 まるちゃん「足か何か180cm以上だと云々があったよね」＝全腿＋200元・全身＋800元（料金表）。全腿・全身を選んだ時だけ出す -->
-  <div class="card" id="tallCard" style="display:none">
-    <div class="shaveQ">身高是否180公分以上？<span id="tallLbl"></span> <span class="req">必填</span></div>
-    <div class="chips" data-k="tall" data-single>
-      <div class="chip">是</div><div class="chip">否</div>
     </div>
   </div>
 
