@@ -211,7 +211,7 @@
   </div>
 
   <div class="card" id="shaveCard" style="display:none">
-    <div class="shaveQ"><span id="shaveLbl">需要店家協助VB部位的刮毛嗎？（+500 元）</span> <span class="req">必填</span></div>
+    <div class="shaveQ"><span id="shaveLbl">VB部位請您於來店前自行刮毛。<br>若無法自行刮除VB部位的毛髮，可另外加價 500 元，由店內協助刮毛。<br>需要店內協助刮毛嗎？</span> <span class="req">必填</span></div>
     <div class="chips" data-k="shave" data-single>
       <div class="chip plus500">需要</div><div class="chip">不需要</div>
     </div>
@@ -319,7 +319,8 @@ function setMenu(g) {
   // 2026-12-14 まるちゃん「なんで剃毛がないの？」＝男性で行ごと隠していたため、VBO以外を選んだ男性に刮毛の教學が出ていなかった。
   //   → 刮毛の教學は男女とも出す。男性はVIOの教學だけ出さない。
   $('vioF').style.display = M ? 'none' : '';
-  $('shaveLbl').textContent = '需要店家協助' + (M ? 'VB' : 'VI') + '部位的刮毛嗎？（+500 元）';
+  var P = M ? 'VB' : 'VI';   // 2026-12-14 まるちゃん「VBの部位はご自身で来店前に剃毛が必要です／若無法自行刮除…／店内の協力剃毛必要ですか？に変える」
+  $('shaveLbl').innerHTML = P + '部位請您於來店前自行刮毛。<br>若無法自行刮除' + P + '部位的毛髮，可另外加價 500 元，由店內協助刮毛。<br>需要店內協助刮毛嗎？';
   document.querySelectorAll('.chips[data-k=menu] .chip.on').forEach(function (x) { x.classList.remove('on'); });
   st.menu = [];
   $('otherM').style.display = 'none'; moreLabel();
