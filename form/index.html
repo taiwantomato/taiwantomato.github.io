@@ -472,7 +472,7 @@ function applyJa() {
   var srcCard = document.querySelector('[data-k=src]').closest('.card');
   srcCard.querySelectorAll('.chips[data-k=src]').forEach(function (r) { r.parentNode.removeChild(r); });
   srcCard.querySelector('.lbl').innerHTML = '当店を何で知りましたか？ <span class="req">必須</span>';
-  var rows = [['インスタ広告', 'LINE広告', 'Google Maps'], ['グーグル広告', 'ブログ', 'ネット検索'], ['友人の紹介', '通りがかり', '近所に住んでいる'], ['Threads', 'ネイル（Hua Nail）']];
+  var rows = [['インスタ広告', 'LINE広告', 'グーグル広告'], ['Google Maps', 'ネット検索', 'ブログ'], ['友人の紹介', '通りがかり', '近所に住んでいる'], ['Threads', 'ネイル（Hua Nail）']];
   rows.forEach(function (r, i) {
     var d = document.createElement('div'); d.className = 'chips row1'; d.setAttribute('data-k', 'src'); d.setAttribute('data-single', '');
     d.innerHTML = r.map(function (t) { return '<div class="chip">' + t + '</div>'; }).join('') +
