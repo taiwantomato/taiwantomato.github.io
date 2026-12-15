@@ -317,7 +317,8 @@
     <input type="text" id="memo" maxlength="40" placeholder="例：皮膚比較敏感">
   </div>
 
-  <div class="card">
+  <!-- 2026-12-15 まるちゃん「これ脱毛えらばなくてもでるの？」→「全部OK」＝脱毛を1つでも選んだ時だけ出す・出ていない時は必須にしない -->
+  <div class="card" id="chkCard" style="display:none">
     <div class="lbl">請確認以下事項 <span class="req">必填</span></div>
     <label class="chk"><input type="checkbox" id="c1"><span>我已確認除毛禁忌事項<br><a href="#" class="see" data-img="img/contra.jpg" data-for="c1">查看說明</a></span></label>
     <label class="chk"><input type="checkbox" id="c2"><span>我已確認除毛前確認事項<br><a href="#" id="c2link" class="see" data-img="img/check_f.jpg" data-for="c2">查看說明</a></span></label>
@@ -381,6 +382,8 @@ var TOKEN = (location.search.match(/[?&]t=([a-z0-9]{12})(?:&|$)/) || [])[1] || '
 var WD = ['日', '一', '二', '三', '四', '五', '六'];
 var CLOSED = [0, 1];   // 週日・週一公休（共通\business_day.py と同じ）
 var $ = function (id) { return document.getElementById(id); };
+// 脱毛ではない施術（これだけを選んだ時は「請確認以下事項」を出さない・2026-12-15）
+var NOT_HAIR = ['Procell 臉部', 'Procell 頭皮', '松脂皮膚保養', '接睫毛', '日式眉毛設計', '水飛梭＋奈米微電流', '法式角蛋白'];
 var st = { gender: [], age: [], menu: [], shave: [], hige: [], tall: [], stuM: [], stuMh: [], stuF: [], stuFs: [], stuFl: [], heiF: [], heiFs: [], heiFl: [], pf: [], mt: [], city: [], src: [] };
 
 if (!TOKEN) {
@@ -670,6 +673,8 @@ function upd() {
   $('warnM').style.display = (M && vio) ? '' : 'none';
   $('warnF').style.display = (!M && vio) ? '' : 'none';
   $('vioF').style.display = (!M && vio) ? '' : 'none';   // 2026-12-15 まるちゃん「VIOがおされてないのに」＝VIO教學も女性でVIO（學生B・C方案を含む）を選んだ時だけ
+  var hair = st.menu.some(function (x) { return NOT_HAIR.indexOf(x) < 0; });   // 脱毛を1つでも選んだか
+  $('chkCard').style.display = hair ? '' : 'none';
   var hige = st.menu.indexOf('鬍鬚') >= 0, leg = st.menu.indexOf('全腿') >= 0, body = st.menu.indexOf('全身') >= 0, tall = M && (leg || body);   // 2026-12-15 身長180cm以上の加算は男性の料金表だけ
   $('higeCard').style.display = hige ? '' : 'none';
   $('tallCard').style.display = tall ? '' : 'none';
@@ -683,7 +688,8 @@ function upd() {
     (tall ? '\n●身高：' + (f.tall === '是' ? '180公分以上' : f.tall === '否' ? '未滿180公分' : '') : '') +
     (f.memo ? '\n●備註：' + f.memo : '') +
     '\n●預約日期：' + (di ? di.label : '') + '\n●預約時間：' + f.time + '\n●居住城市：' + f.city +
-    '\n●如何知道本店？：' + f.src + '\n①除毛禁忌事項：' + (f.c1 ? '已確認' : '') + '\n②除毛前確認事項：' + (f.c2 ? '已確認' : '');
+    '\n●如何知道本店？：' + f.src +
+    (hair ? '\n①除毛禁忌事項：' + (f.c1 ? '已確認' : '') + '\n②除毛前確認事項：' + (f.c2 ? '已確認' : '') : '');
   // 未記入の欄（2026-12-14「未記入の場合はそこに戻ればよくない？赤字で未記入って」）
   // 送信を押すまでは印を出さない。押した後は、入れた欄から印が消える。
   // 欄ごとに、その時の状況に合った言い方で出す（2026-12-14「状況に合わせて言い方変えろ」）
@@ -709,7 +715,7 @@ function upd() {
   if (tall && !f.tall) miss.push([K('tall'), '請選擇身高是否180公分以上']);
   if (!f.city) miss.push([K('city'), st.city[0] === '其他' ? '請填寫居住城市' : '請選擇居住城市']);
   if (!f.src) miss.push([K('src'), st.src[0] === '其他' ? '請填寫如何知道本店的內容' : '請選擇如何知道本店']);
-  if (!f.c1 && !f.c2) miss.push([$('c1'), '請查看說明並勾選兩項確認事項']);
+  if (!hair) {} else if (!f.c1 && !f.c2) miss.push([$('c1'), '請查看說明並勾選兩項確認事項']);
   else if (!f.c1) miss.push([$('c1'), '請查看說明並勾選「除毛禁忌事項」']);
   else if (!f.c2) miss.push([$('c1'), '請查看說明並勾選「除毛前確認事項」']);
   missCards = miss.map(function (m) { var c = m[0].closest('.card'); c.setAttribute('data-miss', m[1]); return c; });
