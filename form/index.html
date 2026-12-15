@@ -73,7 +73,7 @@
   .btn:disabled{background:#c8ccd0}
   #send{background:#ff6a3d;font-size:18px;padding:15px;box-shadow:0 3px 8px rgba(255,106,61,.35)}   /* 欄の緑と分けて送信と分かる色（2026-12-14） */
   .card.miss{box-shadow:0 0 0 3px #ff3b3b}
-  .card.miss::before{content:"⚠️ " attr(data-miss);display:block;color:#ff3b3b;background:#fff;border-radius:6px;padding:2px 8px;width:max-content;font-weight:700;font-size:15px;margin-bottom:8px}
+  .card.miss::before{content:"⚠️ " attr(data-miss);display:block;color:#ff3b3b;background:#fff;border-radius:6px;padding:2px 8px;width:max-content;max-width:100%;box-sizing:border-box;font-weight:700;font-size:15px;margin-bottom:8px}   /* 2026-12-16 長い案内（日本語版）が折り返さず、スマホで画面が横に広がっていた */
   .done{text-align:center;padding:40px 16px}
   .done .big{font-size:64px}
   .done h2{margin:10px 0 8px;font-size:20px}
@@ -137,7 +137,7 @@
 
   <div class="card">
     <div class="lbl">手機號碼 <span class="req">必填</span></div>
-    <input type="tel" id="phone" maxlength="12" placeholder="09xxxxxxxx" autocomplete="tel" inputmode="numeric">
+    <input type="tel" id="phone" maxlength="20" placeholder="09xxxxxxxx" autocomplete="tel" inputmode="numeric">
     <div class="err" id="phoneErr">請輸入 09 開頭的 10 位數手機號碼</div>
   </div>
 
@@ -435,7 +435,7 @@ function applyJa() {
   document.querySelectorAll('.opt').forEach(function (x) { x.textContent = '任意'; });
   var L = function (id, h) { var e = $(id).closest('.card').querySelector('.lbl'); e.innerHTML = h + ' <span class="req">必須</span>'; };
   L('name', 'フルネーム'); $('name').placeholder = '例：山田花子';
-  L('phone', '携帯番号'); $('phoneErr').innerHTML = '<span class="nw">09から始まる10桁の</span><wbr><span class="nw">携帯番号を入力してください</span>';
+  L('phone', '携帯番号'); $('phoneErr').innerHTML = '<span class="nw">台湾の携帯（09〜の10桁）か、</span><wbr><span class="nw">日本の携帯（090・080・070〜の11桁）を</span><wbr><span class="nw">入力してください</span>';
   L('dm', 'ご予約日・お時間'); $('dateErr').innerHTML = '<span class="nw">日曜日・月曜日は定休日です。</span><wbr><span class="nw">別の日を選択してください</span>';
   var tm = document.querySelectorAll('.tmh'); tm[0].textContent = '日付'; tm[1].textContent = '時間';
   $('oh').nextElementSibling.textContent = '時';
@@ -728,7 +728,7 @@ var MT_FULL = { '上背': '背部上半部', '下背': '背部下半部', '全�
 function data() {
   var di = dateInfo();
   return {
-    name: $('name').value.trim(), gender: st.gender[0] || '', age: st.age[0] || '', phone: $('phone').value.replace(/\D/g, ''),
+    name: $('name').value.trim(), gender: st.gender[0] || '', age: st.age[0] || '', phone: normPhone($('phone').value),
     menu: (function (inPlan) { return st.menu.filter(function (x) { return inPlan.indexOf(x) < 0; }); })(planParts()).map(function (x) { return x === '鬍鬚' ? '鬍鬚' + higeOf() : x === '學生方案' ? (stuItem() || '學生方案') : x === '平日方案' ? (heiItem() || '平日方案') : x === 'Procell 臉部' && st.pf[0] ? 'Procell 臉部（' + st.pf[0] + '）' : x === '松脂皮膚保養' && st.mt[0] ? '松脂皮膚保養（' + (MT_FULL[st.mt[0]] || st.mt[0]) + '）' : x; }).map(function (x) { return JA ? jaItem(x) : x; }), shave: st.shave[0] || '', tall: st.tall[0] || '', memo: $('memo').value.trim(),
     date: di ? di.iso : '', time: tmVal(),
     city: otherVal('city'), src: otherVal('src'), c1: $('c1').checked, c2: $('c2').checked,
@@ -736,11 +736,21 @@ function data() {
   };
 }
 // 脱毛を1つでも選んだか（「請確認以下事項」・当日施術を出すか）
+// 2026-12-16 携帯番号の読み方：全角の数字・+886・先頭の0落ち（9〜の9桁）を直す。日本語版は +81 の日本の携帯も 0〜 に直す
+function normPhone(s) {
+  var d = String(s || '').replace(/[０-９]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); }).replace(/\D/g, '');
+  if (/^8869\d{8}$/.test(d)) d = '0' + d.slice(3);
+  else if (/^88609\d{8}$/.test(d)) d = d.slice(3);
+  else if (/^9\d{8}$/.test(d)) d = '0' + d;
+  else if (JA && /^81[789]0\d{8}$/.test(d)) d = '0' + d.slice(2);
+  else if (JA && /^810[789]0\d{8}$/.test(d)) d = d.slice(2);
+  return d;
+}
 function hairOn() { return st.menu.some(function (x) { return NOT_HAIR.indexOf(x) < 0; }); }
 var tried = false, missCards = [];
 function upd() {
   var f = data(), di = dateInfo();
-  var phOk = /^09\d{8}$/.test(f.phone);
+  var phOk = /^09\d{8}$/.test(f.phone) || (JA && /^0[789]0\d{8}$/.test(f.phone));   // 日本語版は日本の携帯も（過去の日本語の用紙で約5%）
   var agOk = !!f.age;
   $('phone').classList.toggle('bad', f.phone.length > 0 && !phOk);
   $('phoneErr').style.display = (f.phone.length > 0 && !phOk) ? 'block' : 'none';
@@ -828,7 +838,7 @@ function upd() {
   if (!f.name) miss.push([$('name'), T('請輸入姓名', 'フルネームを入力してください')]);
   if (!f.gender) miss.push([K('gender'), T('請選擇性別', '性別を選択してください')]);
   if (!agOk) miss.push([K('age'), T('請選擇年齡', '年齢を選択してください')]);
-  if (!phOk) miss.push([$('phone'), f.phone ? T('手機號碼格式不正確，請重新輸入', '携帯番号の形式が正しくありません。もう一度入力してください') : T('請輸入手機號碼', '携帯番号を入力してください')]);
+  if (!phOk) miss.push([$('phone'), f.phone ? T('手機號碼格式不正確，請重新輸入', '携帯番号の形式が正しくありません（台湾の09〜、または日本の090・080・070〜）') : T('請輸入手機號碼', '携帯番号を入力してください')]);
   if (closed) miss.push([$('dm'), T('此日為公休日，請選擇其他日期', '定休日です。別の日を選択してください')]);
   else if (!di && !f.time) miss.push([$('dm'), T('請選擇預約日期與時間', 'ご予約日とお時間を選択してください')]);
   else if (!di) miss.push([$('dm'), T('請選擇預約日期', 'ご予約日を選択してください')]);
