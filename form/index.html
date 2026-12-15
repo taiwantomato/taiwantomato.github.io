@@ -882,6 +882,7 @@ $('send').addEventListener('click', function () {
 });
 $('cfBack').addEventListener('click', function () { cf.style.display = 'none'; });
 $('cfGo').addEventListener('click', function () {
+  if ($('send').disabled) return;   // 2026-12-16 送信中にもう一度押されても2回送らない
   cf.style.display = 'none';
   var b = $('send');
   b.disabled = true; b.textContent = T('傳送中…', '送信中…');
