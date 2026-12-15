@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Taiwan Tomato 預約資料填寫</title>
-<!-- LINEに貼った時に題名の下に出る文（2026-12-15まるちゃん決定。無いと本文の頭「姓名 必填 性別…」が出る） -->
+<!-- LINEに貼った時に題名の下に出る文（2026-12-15決定。無いと本文の頭「姓名 必填 性別…」が出る） -->
 <meta name="description" content="為了確定您的預約，請點此連結填寫預約資料（約1分鐘）😊">
 <meta property="og:title" content="Taiwan Tomato 預約資料填寫">
 <meta property="og:description" content="為了確定您的預約，請點此連結填寫預約資料（約1分鐘）😊">
@@ -25,7 +25,9 @@
   .wrap{padding:12px 12px 84px;max-width:560px;margin:0 auto}
   .card{background:#138a43;color:#fff;border-radius:12px;padding:14px;margin-bottom:12px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
   .lbl{font-weight:700;margin-bottom:8px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-  .req{color:#fff;background:var(--red);font-size:11px;border-radius:4px;padding:1px 5px;font-weight:400}
+  .req{color:#fff;background:var(--red);font-size:11px;border-radius:4px;padding:1px 5px;font-weight:400;white-space:nowrap}
+  .nw{white-space:nowrap}   /* 2026-12-16 日本語版：言葉の途中で折り返さない（<wbr>の所でだけ折り返す） */
+  html[lang=ja] body{word-break:auto-phrase}
   .opt{color:var(--sub);background:#eef0f2;font-size:11px;border-radius:4px;padding:1px 5px;font-weight:400}
   .intro{font-size:13px;color:#444;line-height:1.6}
   input[type=text],input[type=tel],input[type=date],select{width:100%;padding:11px 12px;border:1px solid #fff;border-radius:8px;font-size:16px;background:#fff;color:var(--txt);font-family:inherit}
@@ -43,16 +45,16 @@
   .tmsel select{flex:1}
   .tmsel span{font-size:16px}
   .chip.on{background:#ff6a3d;border-color:#ff6a3d;color:#fff;font-weight:700}
-  /* 2026-12-15 まるちゃん「A案。其他は三行目の一番右で、押すと左の選択肢が消えて広がる」 */
+  /* 2026-12-15 「A案。其他は三行目の一番右で、押すと左の選択肢が消えて広がる」 */
   .pillin{display:none;flex:1 1 100%;align-items:center;background:#fff;border:2px solid #ff6a3d;border-radius:999px;padding:2px 4px 2px 14px;gap:6px}
   .pillin span{color:#ff6a3d;font-weight:700;white-space:nowrap}
   .pillin input[type=text]{flex:1;min-width:0;border:none;padding:7px 0;font-size:16px;background:transparent}
   .pillin input[type=text]:focus{border:none}
   .pillin button{border:none;border-radius:999px;font-weight:700;font-size:14px;cursor:pointer;font-family:inherit}
   .pillin .ok{background:#ff6a3d;color:#fff;padding:7px 14px}
-  .pillin .x{background:#138a43;color:#fff;padding:7px 12px}   /* 2026-12-15 まるちゃん「✕より取消しボタンがいい」 */
-  /* 2026-12-15 まるちゃん「其他はNailの右」＝この行は折り返さない（スマホの幅でも4つ1行に収める） */
-  .chips+.chips{margin-top:8px}   /* 2026-12-15 まるちゃん「上下つまりすぎ」＝行を分けた選択肢の間も、行の中と同じ8pxあける */
+  .pillin .x{background:#138a43;color:#fff;padding:7px 12px}   /* 2026-12-15 「✕より取消しボタンがいい」 */
+  /* 2026-12-15 「其他はNailの右」＝この行は折り返さない（スマホの幅でも4つ1行に収める） */
+  .chips+.chips{margin-top:8px}   /* 2026-12-15 「上下つまりすぎ」＝行を分けた選択肢の間も、行の中と同じ8pxあける */
   .chips.row1{flex-wrap:nowrap;gap:6px}
   .chips.row1 .chip{font-size:14px;padding:8px 9px;white-space:nowrap}
   @media (max-width:390px){.chips.row1{gap:5px}.chips.row1 .chip{font-size:13px;padding:8px 7px}}
@@ -85,7 +87,7 @@
   .card .bubble{color:#222}
   .card input.bad,.card select.bad{border:2px solid #ffb4b4}
   .chip.more{background:transparent;color:#fff;border:1px dashed #fff}
-  #menuM>.chips+.chips,#menuM>.chips+.other,#menuM>.other+.chips,#menuF>.chips+.chips,#menuF>.chips+.other,#menuF>.other+.chips{margin-top:8px}   /* 2026-12-14 まるちゃん「上下つまりすぎ」＝行の間も横と同じ8px */
+  #menuM>.chips+.chips,#menuM>.chips+.other,#menuM>.other+.chips,#menuF>.chips+.chips,#menuF>.chips+.other,#menuF>.other+.chips{margin-top:8px}   /* 2026-12-14 「上下つまりすぎ」＝行の間も横と同じ8px */
   .other{padding:2px 10px 10px;border:1px solid rgba(255,255,255,.35);border-radius:10px}
   .card .warn.hot{background:#fff3cd;color:#5a2a00;border-left:6px solid #ff6a3d;border-radius:8px;padding:10px 12px;font-size:14.5px;font-weight:600}
   .card .warn.hot b{color:#d6336c}
@@ -157,7 +159,7 @@
   <div class="card">
     <div class="lbl">預約服務（可複選） <span class="req">必填</span></div>
     <div id="menuF">
-    <!-- 2026-12-15 まるちゃん「次女性版をつくる」＝男性版と同じ並び。部位は台湾人女性の直近1年の予約の多い順（VIO 574件・腋下 565・全腿 169・小腿 138・全手臂 135） -->
+    <!-- 2026-12-15 「次女性版をつくる」＝男性版と同じ並び。部位は台湾人女性の直近1年の予約の多い順（VIO 574件・腋下 565・全腿 169・小腿 138・全手臂 135） -->
     <div class="cat">日式除毛</div>
     <div class="chips" data-k="menu">
       <div class="chip">VIO</div><div class="chip">腋下</div><div class="chip">小腿</div><div class="chip">全手臂</div><div class="chip">全腿</div><div class="chip">全身</div><div class="chip">學生方案</div><div class="chip">平日方案</div>
@@ -177,18 +179,20 @@
     <div class="cat">臉部保養</div>
     <div class="chips" data-k="menu"><div class="chip">水飛梭＋奈米微電流</div></div>
     <div class="chips" data-k="menu"><div class="chip">Procell 臉部</div><div class="chip">Procell 頭皮</div></div>
-    <div class="chips" data-k="menu"><div class="chip">日式眉毛設計</div><div class="chip">接睫毛</div></div>   <!-- 2026-12-15 まるちゃん「このとなりにマツエクいれないと」 -->
+    <!-- 2026-12-16 「マツヤニはフェイシャルだよ　で、その他が　ぱりじぇんぬとまゆとまつげ」 -->
+    <div class="chips" data-k="menu"><div class="chip">松脂皮膚保養</div></div>
     <div class="cat">其他服務</div>
-    <div class="chips" data-k="menu"><div class="chip">松脂皮膚保養</div><div class="chip">法式角蛋白</div></div>
+    <div class="chips" data-k="menu"><div class="chip">日式眉毛設計</div><div class="chip">接睫毛</div></div>   <!-- 2026-12-15 「このとなりにマツエクいれないと」 -->
+    <div class="chips" data-k="menu"><div class="chip">法式角蛋白</div></div>
     </div>
     <div id="menuM" style="display:none">
-    <!-- 2026-12-15 まるちゃん「この上に日式脱毛のタイトル／この上にフェイシャルのタイトル／その他の脱毛部位」 -->
+    <!-- 2026-12-15 「この上に日式脱毛のタイトル／この上にフェイシャルのタイトル／その他の脱毛部位」 -->
     <div class="cat">日式除毛</div>
-    <!-- 2026-12-15 まるちゃん「男性も女性も メインの一番右に全身いれて」＝全身は其他から主な部位の右へ移した -->
+    <!-- 2026-12-15 「男性も女性も メインの一番右に全身いれて」＝全身は其他から主な部位の右へ移した -->
     <div class="chips" data-k="menu">
       <div class="chip">VBO</div><div class="chip">鬍鬚</div><div class="chip">腋下</div><div class="chip">全腿</div><div class="chip">全身</div><div class="chip">學生方案</div>
     </div>
-    <!-- 「其他」は2026-12-14「一旦隠して」で隠し、同日まるちゃん「重複してるよ」で男性の其他からVIOを外した（上のVBOと同じ）。「鬍鬚＋眉毛套組」「VBO 體驗價」も「いらない」で外した。同日まるちゃん「全腿と水飛梭の間にその他のセレクトを入れて戻して」で戻した -->
+    <!-- 「其他」は2026-12-14「一旦隠して」で隠し、同日「重複してるよ」で男性の其他からVIOを外した（上のVBOと同じ）。「鬍鬚＋眉毛套組」「VBO 體驗價」も「いらない」で外した。同日「全腿と水飛梭の間にその他のセレクトを入れて戻して」で戻した -->
     <div class="chips"><div class="chip more" id="moreM">其他除毛部位 ▼</div></div>
     <div id="otherM" class="other" style="display:none">
       <div class="cat">上半身</div>
@@ -202,18 +206,18 @@
         <div class="chip">腳趾腳背</div>
       </div>
     </div>
-    <!-- 2026-12-15 まるちゃん「2行目プロセル顔・プロセル頭、3行目眉」＝1行に1種類ずつ並べる -->
+    <!-- 2026-12-15 「2行目プロセル顔・プロセル頭、3行目眉」＝1行に1種類ずつ並べる -->
     <div class="cat">臉部保養</div>
     <div class="chips" data-k="menu"><div class="chip">水飛梭＋奈米微電流</div></div>
     <div class="chips" data-k="menu"><div class="chip">Procell 臉部</div><div class="chip">Procell 頭皮</div></div>
-    <div class="chips" data-k="menu"><div class="chip">日式眉毛設計</div></div>
-    <!-- 2026-12-15 男性も松脂皮膚保養の予約がある（6月以降4件）ので出す -->
-    <div class="cat">其他服務</div>
+    <!-- 2026-12-15 男性も松脂皮膚保養の予約がある（6月以降4件）ので出す。2026-12-16 「マツヤニはフェイシャル」で臉部保養へ -->
     <div class="chips" data-k="menu"><div class="chip">松脂皮膚保養</div></div>
+    <div class="cat">其他服務</div>
+    <div class="chips" data-k="menu"><div class="chip">日式眉毛設計</div></div>
     </div>
   </div>
 
-  <!-- 2026-12-14 まるちゃん「ひげ選んだら、全部・ABCDの選択とそのABCDの部位表リンク」＝鬍鬚を選んだ時だけ出す -->
+  <!-- 2026-12-14 「ひげ選んだら、全部・ABCDの選択とそのABCDの部位表リンク」＝鬍鬚を選んだ時だけ出す -->
   <div class="card" id="higeCard" style="display:none">
     <div class="shaveQ">請選擇鬍鬚除毛的範圍 <span class="req">必填</span></div>
     <div class="chips" data-k="hige">
@@ -223,7 +227,7 @@
     <div class="links">☆鬍鬚範圍圖・價格 👉 <a href="https://bit.ly/BeardC" target="_blank" rel="noopener">查看</a></div>
   </div>
 
-  <!-- 2026-12-15 まるちゃん「学生プランを選んだ時は部位を選ばせないと。しかもABCもあるでしょ？」＝學生方案を選んだ時だけ出す。
+  <!-- 2026-12-15 「学生プランを選んだ時は部位を選ばせないと。しかもABCもあるでしょ？」＝學生方案を選んだ時だけ出す。
        中身は料金表の学生応援プラン（男＝x.gd/mgT53・女＝x.gd/ZGU2Q の原文）。送る文は「學生B方案（小腿＋VIO）」の形＝ズコの変換が料金表のプランに当てる -->
   <div class="card" id="stuCard" style="display:none">
     <div id="stuMBox">
@@ -242,7 +246,7 @@
     </div>
     <div id="stuFBox">
       <div class="shaveQ">請選擇學生方案 <span class="req">必填</span></div>
-      <!-- 2026-12-15 まるちゃん「Cは両方三行目」＝1行目A・2行目B・3行目C（同じ選択の組なので1つだけ選べるのは変わらない） -->
+      <!-- 2026-12-15 「Cは両方三行目」＝1行目A・2行目B・3行目C（同じ選択の組なので1つだけ選べるのは変わらない） -->
       <div class="chips" data-k="stuF" data-single><div class="chip">A S部位1處＋L部位2處</div></div>
       <div class="chips" data-k="stuF" data-single><div class="chip">B 小腿＋VIO</div><div class="chip">B 手肘以下＋VIO</div></div>
       <div class="chips" data-k="stuF" data-single><div class="chip">C 全腿＋VIO</div><div class="chip">C 全手臂＋腋下＋VIO</div></div>
@@ -260,18 +264,18 @@
     </div>
   </div>
 
-  <!-- 2026-12-15 松脂皮膚保養を選んだ方（男女とも）に部位を選んでもらう（まるちゃん「これもそのあとでえらばせないと」）。
+  <!-- 2026-12-15 松脂皮膚保養を選んだ方（男女とも）に部位を選んでもらう（「これもそのあとでえらばせないと」）。
        部位の名前は料金表（中国語版）の原文。送る文は「松脂皮膚保養（全臉）」の形 -->
   <div class="card" id="mtCard" style="display:none">
     <div class="shaveQ">請選擇松脂皮膚保養的部位 <span class="req">必填</span></div>
-    <!-- 2026-12-15 まるちゃん「これ一行ではいらない？」＝料金表の名前（背部上半部 等）では360pxの幅に収まらないので、画面は短い名前で1行に並べ、
+    <!-- 2026-12-15 「これ一行ではいらない？」＝料金表の名前（背部上半部 等）では360pxの幅に収まらないので、画面は短い名前で1行に並べ、
          送る文は料金表の名前に戻す（MT_FULL） -->
     <div class="chips row1" data-k="mt" data-single>
       <div class="chip">全臉</div><div class="chip">下半臉</div><div class="chip">上背</div><div class="chip">下背</div><div class="chip">全背</div>
     </div>
   </div>
 
-  <!-- 2026-12-15 Procell 臉部を選んだ方（男女とも）に種類を選んでもらう（まるちゃん「Pro か MD か 当日相談して決定 かをあとでえらばせる」）。
+  <!-- 2026-12-15 Procell 臉部を選んだ方（男女とも）に種類を選んでもらう（「Pro か MD か 当日相談して決定 かをあとでえらばせる」）。
        送る文は「Procell 臉部（MD）」の形。MDの成長因子はProの2倍（料金表の但し書き） -->
   <div class="card" id="pfCard" style="display:none">
     <div class="shaveQ">請選擇 Procell 臉部的種類 <span class="req">必填</span></div>
@@ -304,7 +308,7 @@
     </div>
   </div>
 
-  <!-- 2026-12-14 まるちゃん「足か何か180cm以上だと云々があったよね」＝全腿＋200元・全身＋800元（料金表）。全腿・全身を選んだ時だけ出す -->
+  <!-- 2026-12-14 「足か何か180cm以上だと云々があったよね」＝全腿＋200元・全身＋800元（料金表）。全腿・全身を選んだ時だけ出す -->
   <div class="card" id="tallCard" style="display:none">
     <div class="shaveQ">身高是否180公分以上？<span id="tallLbl"></span> <span class="req">必填</span></div>
     <div class="chips" data-k="tall" data-single>
@@ -312,19 +316,25 @@
     </div>
   </div>
 
+  <!-- 2026-12-16 日本語版：当日施術（日本語の予約必要事項と同じ。脱毛を選んだ時だけ・中国語版には出さない） -->
+  <div class="card" id="sameCard" style="display:none">
+    <div class="shaveQ"><span class="nw">ご来店当日の</span><wbr><span class="nw">脱毛の施術を</span><wbr><span class="nw">希望されますか？</span> <span class="req">必須</span></div>
+    <div class="chips" data-k="same" data-single><div class="chip">希望する</div><div class="chip">希望しない</div></div>
+  </div>
+
   <div class="card">
-    <div class="lbl">備註 <span class="opt">選填</span></div><!-- 2026-12-15 まるちゃん「その他部位はいらない　備考だけ」 -->
+    <div class="lbl">備註 <span class="opt">選填</span></div><!-- 2026-12-15 「その他部位はいらない　備考だけ」 -->
     <input type="text" id="memo" maxlength="40" placeholder="例：皮膚比較敏感">
   </div>
 
-  <!-- 2026-12-15 まるちゃん「これ脱毛えらばなくてもでるの？」→「全部OK」＝脱毛を1つでも選んだ時だけ出す・出ていない時は必須にしない -->
+  <!-- 2026-12-15 「これ脱毛えらばなくてもでるの？」→「全部OK」＝脱毛を1つでも選んだ時だけ出す・出ていない時は必須にしない -->
   <div class="card" id="chkCard" style="display:none">
     <div class="lbl">請確認以下事項 <span class="req">必填</span></div>
     <label class="chk"><input type="checkbox" id="c1"><span>我已確認除毛禁忌事項<br><a href="#" class="see" data-img="img/contra.jpg" data-for="c1">查看說明</a></span></label>
-    <label class="chk"><input type="checkbox" id="c2"><span>我已確認除毛前確認事項<br><a href="#" id="c2link" class="see" data-img="img/check_f.jpg" data-for="c2">查看說明</a></span></label>
+    <label class="chk" id="c2row"><input type="checkbox" id="c2"><span>我已確認除毛前確認事項<br><a href="#" id="c2link" class="see" data-img="img/check_f.jpg" data-for="c2">查看說明</a></span></label>
     <div class="links" id="linksF"><span id="shaveF">☆除毛前「安全的刮毛方式」教學 👉 <a href="https://bit.ly/TTShaveC" target="_blank" rel="noopener">查看</a><br></span>
       <span id="vioF">☆VIO部位除毛教學 👉 <a href="https://bit.ly/VIOshaveC" target="_blank" rel="noopener">查看</a></span></div>
-    <!-- 2026-12-15 女性版：女性の除毛前確認事項の画像「僅限背部與私密處的O部位可由本店協助刮」に合わせる（まるちゃん「これはあっていいだろ」） -->
+    <!-- 2026-12-15 女性版：女性の除毛前確認事項の画像「僅限背部與私密處的O部位可由本店協助刮」に合わせる（「これはあっていいだろ」） -->
     <div class="warn hot" id="warnF" style="display:none">⚠️ VIO的O部位由本店協助刮毛，<b>請您於來店前自行刮除V與I部位的毛髮</b>即可。<br><br>※生理期、懷孕期和哺乳期女性不得進行VIO除毛</div>
     <div class="warn hot" id="warnM" style="display:none">⚠️ VBO的O部位由本店協助刮毛，<b>請您於來店前自行刮除V與B部位的毛髮</b>即可。<br><br>🪒 若無法自行刮除VB部位的毛髮，<b>可另外加價 500 元，由店內協助刮毛</b>。</div>
   </div>
@@ -341,13 +351,13 @@
     <div class="chips row1" data-k="city" data-single>
       <div class="chip">台北市</div><div class="chip">新北市</div><div class="chip">桃園市</div>
       <div class="chip" data-v="其他">其他</div>
-      <!-- 2026-12-15 まるちゃん「居住城市も其他を押すと入力欄」 --><div class="pillin" id="cityPill"><span>其他：</span><input type="text" id="cityOther" maxlength="30" placeholder="例：台中市"><button type="button" class="ok">確定</button><button type="button" class="x">取消</button></div>
+      <!-- 2026-12-15 「居住城市も其他を押すと入力欄」 --><div class="pillin" id="cityPill"><span>其他：</span><input type="text" id="cityOther" maxlength="30" placeholder="例：台中市"><button type="button" class="ok">確定</button><button type="button" class="x">取消</button></div>
     </div>
   </div>
 
   <div class="card">
     <div class="lbl">如何知道本店？ <span class="req">必填</span></div>
-    <!-- 2026-12-15 まるちゃん「網路搜尋・美甲・其他は三行目（Hua Nail）。其他を押したら内容記入欄を出す」 -->
+    <!-- 2026-12-15 「網路搜尋・美甲・其他は三行目（Hua Nail）。其他を押したら内容記入欄を出す」 -->
     <div class="chips row1" data-k="src" data-single><div class="chip">Instagram廣告</div><div class="chip">LINE廣告</div><div class="chip">Google Maps</div></div>
     <div class="chips row1" data-k="src" data-single><div class="chip">網路搜尋</div><div class="chip">朋友介紹</div><div class="chip">路過</div><div class="chip">住在附近</div></div>
     <div class="chips row1" data-k="src" data-single><div class="chip">Threads</div><div class="chip">美甲（Hua Nail）</div><div class="chip" data-v="其他">其他</div><div class="pillin" id="srcPill"><span>其他：</span><input type="text" id="srcOther" maxlength="30" placeholder="請填寫"><button type="button" class="ok">確定</button><button type="button" class="x">取消</button></div></div>
@@ -382,9 +392,113 @@ var TOKEN = (location.search.match(/[?&]t=([a-z0-9]{12})(?:&|$)/) || [])[1] || '
 var WD = ['日', '一', '二', '三', '四', '五', '六'];
 var CLOSED = [0, 1];   // 週日・週一公休（共通\business_day.py と同じ）
 var $ = function (id) { return document.getElementById(id); };
+// ===== 日本語版（2026-12-16 「日本語版をつくる」①〜⑤OK）=====
+// 同じページを ?l=ja で日本語にする（LINEのリンクは form/ja/ → ここへ ?l=ja を付けて移る）。
+// 選択肢の中の値は中国語のまま（方案の組み立て・重なりのまとめを1本で済ませるため）。画面に出す字と、送る内容だけ日本語にする。
+var JA = /[?&]l=ja(?:&|$)/.test(location.search);
+function T(zh, ja) { return JA ? ja : zh; }
+function val(x) { return x.getAttribute('data-v') || x.textContent; }
+if (JA) WD = ['日', '月', '火', '水', '木', '金', '土'];
+var JA_WORD = {   // 送る内容の言葉（中国語→日本語）。長い言葉から先に置き換える
+  '學生A方案': '学生応援プランA', '學生B方案': '学生応援プランB', '學生C方案': '学生応援プランC',
+  '平日A方案': '平日限定 夕方までプランA', '平日B方案': '平日限定 夕方までプランB', '平日C方案': '平日限定 夕方までプランC',
+  '學生方案': '学生応援プラン', '平日方案': '平日限定 夕方までプラン',
+  '水飛梭＋奈米微電流': 'ハイドラ＋ナノカレント', 'Procell 臉部': 'プロセル 顔', 'Procell 頭皮': 'プロセル 頭皮',
+  '日式眉毛設計': '眉デザイン', '接睫毛': 'まつ毛エクステ', '松脂皮膚保養': 'マツヤニホットケア', '法式角蛋白': 'パリジェンヌラッシュリフト',
+  '當日諮詢後決定': '当日カウンセリングで決める',
+  '背部上半部': '背中上半分', '背部下半部': '背中下半分', '背部全範圍': '背中全体', '下半臉': '顔下半分', '全臉鬍鬚': '髭全部', '全臉': '顔全体',
+  'VBO': 'VIO', '腋下': '脇', '小腿': '膝下', '大腿': '膝上', '全腿': '脚全部', '全手臂': '腕全部', '手臂': '腕全部',
+  '手肘以下': '肘下', '手肘以上': '肘上', '嘴巴周圍': '口周り', '後頸': 'うなじ', '乳暈': '乳輪周り', '胸部': '胸回り',
+  '腹部': 'お腹', '肚臍周圍': 'へそ周り', '背部': '背中', '腰部': '腰回り', '手指手背': '手の指・甲', '腳趾腳背': '足の指・甲',
+  '膝蓋': '膝', '臀部': 'お尻', '鬍鬚': '髭'
+};
+var JA_RE = new RegExp(Object.keys(JA_WORD).sort(function (a, b) { return b.length - a.length; }).map(function (k) { return k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }).join('|'), 'g');
+function jaItem(s) { return s.replace(JA_RE, function (m) { return JA_WORD[m]; }); }
+var JA_CHIP = {   // 画面のボタンの字（中国語→日本語）。値は data-v に中国語のまま残す
+  '男': '男性', '女': '女性', '不便透露': '回答しない',
+  'VBO': 'VIO', '學生方案': '学生応援プラン', '平日方案': '平日限定プラン',
+  'A 臉頰・鬢角': 'A 頬・もみあげ', 'B 鼻子下方': 'B 鼻下', 'C 下巴': 'C あご', 'D 下巴以下': 'D あご下',
+  'A 腋下＋鬍鬚任選3個部位': 'A 脇＋髭3か所', 'B 小腿＋全臉鬍鬚': 'B 膝下＋髭全部', 'B 手肘以下＋全臉鬍鬚': 'B 肘下＋髭全部',
+  'C 全腿＋全臉鬍鬚': 'C 脚全部＋髭全部', 'C 全手臂＋腋下＋全臉鬍鬚': 'C 腕全部＋脇＋髭全部',
+  'A S部位1處＋L部位2處': 'A S部位1か所＋L部位2か所', 'B 小腿＋VIO': 'B 膝下＋VIO', 'B 手肘以下＋VIO': 'B 肘下＋VIO',
+  'C 全腿＋VIO': 'C 脚全部＋VIO', 'C 全手臂＋腋下＋VIO': 'C 腕全部＋脇＋VIO', 'C 全手臂＋VIO': 'C 腕全部＋VIO',
+  'B 全腿＋全手臂＋S部位1處': 'B 脚全部＋腕全部＋S部位1か所', 'B 背部＋腹部＋S部位1處': 'B 背中＋お腹＋S部位1か所',
+  '上背': '背中上', '下背': '背中下', '全背': '背中全体', '是': 'はい', '否': 'いいえ', '其他': 'その他'
+};
+function applyJa() {
+  document.documentElement.lang = 'ja';
+  document.title = 'Taiwan Tomato ご予約情報の入力';
+  document.querySelector('header').textContent = 'Taiwan Tomato ご予約情報の入力';
+  document.body.style.fontFamily = '-apple-system,"Hiragino Sans","Yu Gothic","Meiryo",sans-serif';
+  document.querySelector('.card.intro').innerHTML = '<span class="nw">ご予約確定のため、</span><wbr><span class="nw">以下の項目をご入力のうえ、</span><wbr><span class="nw">下の「送信」を押してください😊</span>';
+  document.querySelectorAll('.req').forEach(function (x) { x.textContent = '必須'; });
+  document.querySelectorAll('.opt').forEach(function (x) { x.textContent = '任意'; });
+  var L = function (id, h) { var e = $(id).closest('.card').querySelector('.lbl'); e.innerHTML = h + ' <span class="req">必須</span>'; };
+  L('name', 'フルネーム'); $('name').placeholder = '例：山田花子';
+  L('phone', '携帯番号'); $('phoneErr').innerHTML = '<span class="nw">09から始まる10桁の</span><wbr><span class="nw">携帯番号を入力してください</span>';
+  L('dm', 'ご予約日・お時間'); $('dateErr').innerHTML = '<span class="nw">日曜日・月曜日は定休日です。</span><wbr><span class="nw">別の日を選択してください</span>';
+  var tm = document.querySelectorAll('.tmh'); tm[0].textContent = '日付'; tm[1].textContent = '時間';
+  $('oh').nextElementSibling.textContent = '時';
+  document.querySelector('[data-k=gender]').closest('.card').querySelector('.lbl').innerHTML = '性別 <span class="req">必須</span>';
+  document.querySelector('[data-k=age]').closest('.card').querySelector('.lbl').innerHTML = '年齢（歳） <span class="req">必須</span>';
+  $('menuF').closest('.card').querySelector('.lbl').innerHTML = 'ご希望のメニュー（複数選択可） <span class="req">必須</span>';
+  document.querySelectorAll('.cat').forEach(function (c) {
+    var t = c.textContent, inF = !!c.closest('#menuF');
+    c.textContent = t === '日式除毛' ? '脱毛' : t === '臉部保養' ? 'フェイシャル' : t === '其他服務' ? 'その他' : t;
+  });
+  document.querySelector('#higeCard .shaveQ').innerHTML = '髭脱毛の範囲を選択してください <span class="req">必須</span>';
+  document.querySelector('#higeCard .links').innerHTML = '☆髭の範囲の図・料金 👉 <a href="https://bit.ly/BeardJ" target="_blank" rel="noopener">見る</a>';
+  document.querySelector('#stuMBox .shaveQ').innerHTML = '学生応援プランを選択してください <span class="req">必須</span>';
+  document.querySelector('#stuMhBox .shaveQ').textContent = '髭を3か所選択してください';
+  document.querySelector('#stuMhBox .links').innerHTML = '☆髭の範囲の図 👉 <a href="https://bit.ly/BeardJ" target="_blank" rel="noopener">見る</a>';
+  document.querySelector('#stuFBox .shaveQ').innerHTML = '学生応援プランを選択してください <span class="req">必須</span>';
+  document.querySelectorAll('#stuFaBox .shaveQ, #heiSBox .shaveQ, #heiLBox .shaveQ').forEach(function (q) {
+    q.textContent = q.textContent.replace('（選1處）', '（1か所選択）').replace('（選2處）', '（2か所選択）');
+  });
+  document.querySelector('#mtCard .shaveQ').innerHTML = 'マツヤニホットケアの部位を選択してください <span class="req">必須</span>';
+  document.querySelector('#pfCard .shaveQ').innerHTML = 'プロセル 顔の種類を選択してください <span class="req">必須</span>';
+  document.querySelector('#pfCard .links').textContent = '※MDの成長因子はProの2倍です';
+  document.querySelector('#heiCard .shaveQ').innerHTML = '平日限定 夕方までプランを選択してください <span class="req">必須</span>';
+  document.querySelector('#tallCard .shaveQ').innerHTML = '身長は180cm以上ですか？<span id="tallLbl"></span> <span class="req">必須</span>';
+  $('memo').closest('.card').querySelector('.lbl').innerHTML = '備考 <span class="opt">任意</span>'; $('memo').placeholder = '例：肌が敏感です';
+  // 確認事項＝日本語の予約必要事項と同じく「脱毛禁忌事項」だけ（除毛前確認事項・刮毛の教學は中国語版だけ）
+  document.querySelector('#chkCard .lbl').innerHTML = 'ご確認ください <span class="req">必須</span>';
+  var c1 = $('c1').nextElementSibling; c1.innerHTML = '脱毛禁忌事項を確認しました<br><a href="#" class="see" data-img="img/contra_ja.jpg" data-for="c1">説明を見る</a>';
+  $('c2row').style.display = 'none'; $('linksF').style.display = 'none';
+  $('warnF').innerHTML = '⚠️ <span class="nw">生理中・妊娠中・授乳中の方は、</span><wbr><span class="nw">VIO脱毛の施術を</span><wbr><span class="nw">お受けいただけませんので</span><wbr><span class="nw">ご注意ください</span>';
+  document.querySelector('[data-k=city]').closest('.card').querySelector('.lbl').innerHTML = 'お住まいの都市 <span class="req">必須</span>';
+  $('cityPill').querySelector('span').textContent = 'その他：'; $('cityOther').placeholder = '例：台中市';
+  // 当店を何で知りましたか＝日本語の予約必要事項の例（友人紹介・ブログ・LINE広告・インスタ広告・Google Maps・グーグル広告）を入れて並べ直す
+  var srcCard = document.querySelector('[data-k=src]').closest('.card');
+  srcCard.querySelectorAll('.chips[data-k=src]').forEach(function (r) { r.parentNode.removeChild(r); });
+  srcCard.querySelector('.lbl').innerHTML = '当店を何で知りましたか？ <span class="req">必須</span>';
+  var rows = [['インスタ広告', 'LINE広告', 'Google Maps'], ['グーグル広告', 'ブログ', 'ネット検索'], ['友人の紹介', '通りがかり', '近所に住んでいる'], ['Threads', 'ネイル（Hua Nail）']];
+  rows.forEach(function (r, i) {
+    var d = document.createElement('div'); d.className = 'chips row1'; d.setAttribute('data-k', 'src'); d.setAttribute('data-single', '');
+    d.innerHTML = r.map(function (t) { return '<div class="chip">' + t + '</div>'; }).join('') +
+      (i === rows.length - 1 ? '<div class="chip" data-v="其他">その他</div><div class="pillin" id="srcPill"><span>その他：</span><input type="text" id="srcOther" maxlength="30" placeholder="ご記入ください"><button type="button" class="ok">確定</button><button type="button" class="x">取消</button></div>' : '');
+    srcCard.appendChild(d);
+  });
+  document.querySelectorAll('.pillin .x').forEach(function (x) { x.textContent = '取消'; });
+  // ボタンの字（値は data-v に中国語のまま）
+  document.querySelectorAll('.chip').forEach(function (c) {
+    var t = c.getAttribute('data-v') || c.textContent, j = JA_CHIP[t] || (JA_WORD[t] && !/[ABC]方案$/.test(t) ? JA_WORD[t] : '');
+    if (!j || c.closest('[data-k=src]')) return;
+    if (!c.getAttribute('data-v')) c.setAttribute('data-v', t);
+    c.textContent = j;
+  });
+  // 送信・完了・使えないリンクの画面
+  $('send').textContent = '送信';
+  var dn = $('done'); dn.querySelector('h2').textContent = 'ご予約情報を受け付けました';
+  dn.querySelector('p').innerHTML = 'ご入力ありがとうございます😊<br>LINEのトークに確認の内容をお送りしますので、<br>LINEに戻ってご確認ください。';
+  $('backLine').textContent = 'LINEに戻る';
+  var bd = $('bad'); bd.querySelector('h2').textContent = 'このリンクはご利用いただけません';
+  bd.querySelector('p').innerHTML = '恐れ入りますが、LINEのトークでお知らせください。<br>新しいリンクをお送りいたします。';
+}
 // 脱毛ではない施術（これだけを選んだ時は「請確認以下事項」を出さない・2026-12-15）
 var NOT_HAIR = ['Procell 臉部', 'Procell 頭皮', '松脂皮膚保養', '接睫毛', '日式眉毛設計', '水飛梭＋奈米微電流', '法式角蛋白'];
-var st = { gender: [], age: [], menu: [], shave: [], hige: [], tall: [], stuM: [], stuMh: [], stuF: [], stuFs: [], stuFl: [], heiF: [], heiFs: [], heiFl: [], pf: [], mt: [], city: [], src: [] };
+var st = { gender: [], age: [], menu: [], shave: [], hige: [], tall: [], stuM: [], stuMh: [], stuF: [], stuFs: [], stuFl: [], heiF: [], heiFs: [], heiFl: [], pf: [], mt: [], city: [], src: [], same: [] };
+if (JA) applyJa();
 
 if (!TOKEN) {
   $('form').style.display = 'none'; $('foot').style.display = 'none'; $('bad').style.display = '';
@@ -414,7 +528,7 @@ function fillDays() {
     var d = new Date(y, m - 1, x);
     if (d < D0 || d > D1) continue;
     var o = document.createElement('option'), off = CLOSED.indexOf(d.getDay()) >= 0;
-    o.value = x; o.textContent = x + '（' + WD[d.getDay()] + '）' + (off ? ' 公休' : ''); o.disabled = off;
+    o.value = x; o.textContent = x + '（' + WD[d.getDay()] + '）' + (off ? T(' 公休', ' 定休日') : ''); o.disabled = off;
     sel.appendChild(o);
   }
   if (keep && sel.querySelector('option[value="' + keep + '"]:not([disabled])')) sel.value = keep;
@@ -426,7 +540,7 @@ $('dm').addEventListener('change', function () { fillDays(); upd(); });
 function moreLabel() {
   ['M', 'F'].forEach(function (g) {
     var n = document.querySelectorAll('#other' + g + ' .chip.on').length, open = $('other' + g).style.display !== 'none';
-    $('more' + g).textContent = '其他除毛部位' + (n ? '（已選' + n + '）' : '') + (open ? ' ▲' : ' ▼');
+    $('more' + g).textContent = T('其他除毛部位', 'その他の部位') + (n ? T('（已選' + n + '）', '（' + n + '件選択中）') : '') + (open ? ' ▲' : ' ▼');
   });
 }
 ['M', 'F'].forEach(function (g) {
@@ -442,10 +556,10 @@ function setMenu(g) {
   $('menuM').style.display = M ? '' : 'none';
   $('menuF').style.display = M ? 'none' : '';
   $('c2link').setAttribute('data-img', M ? 'img/check_m.jpg' : 'img/check_f.jpg');
-  // 2026-12-14 まるちゃん「なんで剃毛がないの？」＝男性で行ごと隠していたため、VBO以外を選んだ男性に刮毛の教學が出ていなかった。
+  // 2026-12-14 「なんで剃毛がないの？」＝男性で行ごと隠していたため、VBO以外を選んだ男性に刮毛の教學が出ていなかった。
   //   → 刮毛の教學は男女とも出す。男性はVIOの教學だけ出さない。
   $('vioF').style.display = M ? 'none' : '';
-  var P = M ? 'VB' : 'VI';   // 2026-12-14 まるちゃん「VBの部位はご自身で来店前に剃毛が必要です／若無法自行刮除…／店内の協力剃毛必要ですか？に変える」
+  var P = M ? 'VB' : 'VI';   // 2026-12-14 「VBの部位はご自身で来店前に剃毛が必要です／若無法自行刮除…／店内の協力剃毛必要ですか？に変える」
   $('shaveLbl').innerHTML = P + '部位請您於來店前自行刮毛。<br>若無法自行刮除' + P + '部位的毛髮，可另外加價 500 元，由店內協助刮毛。<br>需要店內協助刮毛嗎？';
   document.querySelectorAll('.chips[data-k=menu] .chip.on').forEach(function (x) { x.classList.remove('on'); });
   st.menu = [];
@@ -473,10 +587,10 @@ document.querySelectorAll('.chips').forEach(function (g) {
           }
         }
         if (k === 'menu' && c.classList.contains('on') && PLAN_PAIR[v]) {   // 2026-12-15 學生方案と平日方案は片方だけ＝後から押した方を残す
-          Array.prototype.forEach.call(c.parentNode.parentNode.querySelectorAll('.chips[data-k=menu] .chip.on'), function (x) { if (x.textContent === PLAN_PAIR[v]) x.classList.remove('on'); });
+          Array.prototype.forEach.call(c.parentNode.parentNode.querySelectorAll('.chips[data-k=menu] .chip.on'), function (x) { if (val(x) === PLAN_PAIR[v]) x.classList.remove('on'); });
         }
         if (k === 'menu') moreLabel();
-        st[k] = Array.prototype.map.call(document.querySelectorAll('.chips[data-k=' + k + '] .chip.on'), function (x) { return x.textContent; });
+        st[k] = Array.prototype.map.call(document.querySelectorAll('.chips[data-k=' + k + '] .chip.on'), function (x) { return val(x); });
       }
       upd();
     });
@@ -511,13 +625,13 @@ function stuItem() {
   }
   return '學生' + L + '方案（' + body + '）';
 }
-// 「其他」＝押すと同じ行の選択肢が消えて、入力欄が横いっぱいに広がる（2026-12-15 まるちゃん A案）。
+// 「其他」＝押すと同じ行の選択肢が消えて、入力欄が横いっぱいに広がる（2026-12-15  A案）。
 //   確定で閉じて「其他：◯◯」のボタンに戻る。✕で取り消し。書いた内容は確定を押さなくても使う（押し忘れで消えないように）。
 function otherChip(k) { return document.querySelector('.chips[data-k=' + k + '] .chip[data-v="其他"]'); }
 function otherVal(k) {
   if (st[k][0] !== '其他') return st[k][0] || '';
   var v = $(k + 'Other').value.trim();
-  return v ? '其他：' + v : '';
+  return v ? T('其他：', 'その他：') + v : '';
 }
 function openOther(k) {
   var c = otherChip(k);
@@ -529,7 +643,7 @@ function closeOther(k) {
   var c = otherChip(k), v = $(k + 'Other').value.trim();
   Array.prototype.forEach.call(c.parentNode.querySelectorAll('.chip'), function (x) { x.style.display = ''; });
   $(k + 'Pill').style.display = 'none';
-  c.textContent = (st[k][0] === '其他' && v) ? '其他：' + v : '其他';
+  c.textContent = (st[k][0] === '其他' && v) ? T('其他：', 'その他：') + v : T('其他', 'その他');
 }
 ['src', 'city'].forEach(function (k) {
   document.querySelectorAll('.chips[data-k=' + k + '] .chip').forEach(function (c) {
@@ -545,7 +659,7 @@ function closeOther(k) {
   });
   $(k + 'Other').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); P.querySelector('.ok').click(); } });
 });
-// 2026-12-15 まるちゃん「選択がひつようなのをおしたら、その他の全部消してすぐ選択肢がみえるようにして」
+// 2026-12-15 「選択がひつようなのをおしたら、その他の全部消してすぐ選択肢がみえるようにして」
 //   部位を選ぶ必要がある方案（學生A・平日A/B・男性學生A）を押したら、ほかの方案を隠してすぐ下に部位の選択を出す。
 //   押した方案をもう一度押すか「更改方案」で元に戻る。
 var PLAN_NEED = { stuM: /^A/, stuF: /^A/, heiF: /^[AB]/ };
@@ -554,12 +668,12 @@ function planCollapse() {
     var sel = st[k][0] || '', col = PLAN_NEED[k].test(sel), boxes = document.querySelectorAll('.chips[data-k=' + k + ']');
     Array.prototype.forEach.call(boxes, function (b) {
       var any = false;
-      Array.prototype.forEach.call(b.querySelectorAll('.chip'), function (c) { var sh = !col || c.textContent === sel; c.style.display = sh ? '' : 'none'; if (sh) any = true; });
+      Array.prototype.forEach.call(b.querySelectorAll('.chip'), function (c) { var sh = !col || val(c) === sel; c.style.display = sh ? '' : 'none'; if (sh) any = true; });
       b.style.display = any ? '' : 'none';
     });
     var r = $('reset_' + k);
     if (!r && boxes.length) {
-      r = document.createElement('div'); r.id = 'reset_' + k; r.className = 'links planReset'; r.textContent = '↺ 更改方案';
+      r = document.createElement('div'); r.id = 'reset_' + k; r.className = 'links planReset'; r.textContent = T('↺ 更改方案', '↺ プランを選び直す');
       r.addEventListener('click', function () { clearK(k); upd(); });
       var last = boxes[boxes.length - 1]; last.parentNode.insertBefore(r, last.nextSibling);
     }
@@ -582,9 +696,9 @@ function heiItem() {
   }
   return '平日C方案（' + body + '）';
 }
-// 2026-12-15 まるちゃん「どっちも時間かかない。ここにきてるひとはぜんぶわかって同意済み」＝學生方案・平日方案の来店条件は書かない・調べない
-// 2026-12-15 まるちゃん「方案の中でもおんなじものがあったばあい、二重でとうろくされないようにする。だんせいも。客はわからないでおしてるから」
-//   → まるちゃん「はずしたりめっせーじをだすんじゃなくて、確認画面のときにまとめちゃえばいい」＝お客様が押したボタンはそのまま。
+// 2026-12-15 「どっちも時間かかない。ここにきてるひとはぜんぶわかって同意済み」＝學生方案・平日方案の来店条件は書かない・調べない
+// 2026-12-15 「方案の中でもおんなじものがあったばあい、二重でとうろくされないようにする。だんせいも。客はわからないでおしてるから」
+//   → 「はずしたりめっせーじをだすんじゃなくて、確認画面のときにまとめちゃえばいい」＝お客様が押したボタンはそのまま。
 //   送る中身（確認画面・予約メモ）を作る時だけ、方案に入っている部位（それを含む部位も＝全腿なら大腿・小腿・膝蓋・腳趾腳背）を
 //   別に選んだ分から除いて1つにまとめる。學生方案と平日方案は片方だけ選べる（後から押した方が残る・PLAN_PAIR）。
 var PLAN_PAIR = { '學生方案': '平日方案', '平日方案': '學生方案' };
@@ -615,11 +729,14 @@ function data() {
   var di = dateInfo();
   return {
     name: $('name').value.trim(), gender: st.gender[0] || '', age: st.age[0] || '', phone: $('phone').value.replace(/\D/g, ''),
-    menu: (function (inPlan) { return st.menu.filter(function (x) { return inPlan.indexOf(x) < 0; }); })(planParts()).map(function (x) { return x === '鬍鬚' ? '鬍鬚' + higeOf() : x === '學生方案' ? (stuItem() || '學生方案') : x === '平日方案' ? (heiItem() || '平日方案') : x === 'Procell 臉部' && st.pf[0] ? 'Procell 臉部（' + st.pf[0] + '）' : x === '松脂皮膚保養' && st.mt[0] ? '松脂皮膚保養（' + (MT_FULL[st.mt[0]] || st.mt[0]) + '）' : x; }), shave: st.shave[0] || '', tall: st.tall[0] || '', memo: $('memo').value.trim(),
+    menu: (function (inPlan) { return st.menu.filter(function (x) { return inPlan.indexOf(x) < 0; }); })(planParts()).map(function (x) { return x === '鬍鬚' ? '鬍鬚' + higeOf() : x === '學生方案' ? (stuItem() || '學生方案') : x === '平日方案' ? (heiItem() || '平日方案') : x === 'Procell 臉部' && st.pf[0] ? 'Procell 臉部（' + st.pf[0] + '）' : x === '松脂皮膚保養' && st.mt[0] ? '松脂皮膚保養（' + (MT_FULL[st.mt[0]] || st.mt[0]) + '）' : x; }).map(function (x) { return JA ? jaItem(x) : x; }), shave: st.shave[0] || '', tall: st.tall[0] || '', memo: $('memo').value.trim(),
     date: di ? di.iso : '', time: tmVal(),
-    city: otherVal('city'), src: otherVal('src'), c1: $('c1').checked, c2: $('c2').checked
+    city: otherVal('city'), src: otherVal('src'), c1: $('c1').checked, c2: $('c2').checked,
+    hair: hairOn(), lang: JA ? 'ja' : '', same: JA ? (st.same[0] || '') : ''
   };
 }
+// 脱毛を1つでも選んだか（「請確認以下事項」・当日施術を出すか）
+function hairOn() { return st.menu.some(function (x) { return NOT_HAIR.indexOf(x) < 0; }); }
 var tried = false, missCards = [];
 function upd() {
   var f = data(), di = dateInfo();
@@ -632,10 +749,11 @@ function upd() {
   $('dateErr').style.display = closed ? 'block' : 'none';
   // 刮毛の質問・VBO/VIOの案内は、VBO・VIOを選んだ時だけ出す（2026-12-14「VBO・VIOの時だけ」）
   var M = st.gender[0] !== '女', vio = f.menu.some(function (x) { return /VBO|VIO/.test(x); });
-  $('shaveCard').style.display = (M && vio) ? '' : 'none';   // 2026-12-15 剃毛のお手伝い（+500元）は台湾人男性だけ（2026-08-13の決まり・女性の除毛前確認事項の画像も「O部位だけ協助」）
-  $('warnM').style.display = (M && vio) ? '' : 'none';
+  var SH = M && vio && !JA;   // 2026-12-16 剃毛のお手伝い（+500元）は台湾人男性だけ＝日本語版には出さない
+  $('shaveCard').style.display = SH ? '' : 'none';   // 2026-12-15 剃毛のお手伝い（+500元）は台湾人男性だけ（2026-08-13の決まり・女性の除毛前確認事項の画像も「O部位だけ協助」）
+  $('warnM').style.display = SH ? '' : 'none';
   $('warnF').style.display = (!M && vio) ? '' : 'none';
-  if (!(M && vio) && st.shave.length) {   // 外した時は「需要」も外す（剃毛服務が付いたまま送られないように）
+  if (!SH && st.shave.length) {   // 外した時は「需要」も外す（剃毛服務が付いたまま送られないように）
     st.shave = []; document.querySelectorAll('.chips[data-k=shave] .chip.on').forEach(function (x) { x.classList.remove('on'); });
     f.shave = '';
   }
@@ -669,22 +787,35 @@ function upd() {
   planCollapse();
   f = data();
   vio = f.menu.some(function (x) { return /VBO|VIO/.test(x); });   // 女性の學生B・C方案はVIO入り＝刮毛の質問を出す
-  $('shaveCard').style.display = (M && vio) ? '' : 'none';   // 2026-12-15 剃毛のお手伝い（+500元）は台湾人男性だけ（2026-08-13の決まり・女性の除毛前確認事項の画像も「O部位だけ協助」）
-  $('warnM').style.display = (M && vio) ? '' : 'none';
+  SH = M && vio && !JA;
+  $('shaveCard').style.display = SH ? '' : 'none';   // 2026-12-15 剃毛のお手伝い（+500元）は台湾人男性だけ（2026-08-13の決まり・女性の除毛前確認事項の画像も「O部位だけ協助」）
+  $('warnM').style.display = SH ? '' : 'none';
   $('warnF').style.display = (!M && vio) ? '' : 'none';
-  $('vioF').style.display = (!M && vio) ? '' : 'none';   // 2026-12-15 まるちゃん「VIOがおされてないのに」＝VIO教學も女性でVIO（學生B・C方案を含む）を選んだ時だけ
-  var hair = st.menu.some(function (x) { return NOT_HAIR.indexOf(x) < 0; });   // 脱毛を1つでも選んだか
+  $('vioF').style.display = (!M && vio) ? '' : 'none';   // 2026-12-15 「VIOがおされてないのに」＝VIO教學も女性でVIO（學生B・C方案を含む）を選んだ時だけ
+  var hair = hairOn();   // 脱毛を1つでも選んだか
   $('chkCard').style.display = hair ? '' : 'none';
+  var same = JA && hair;   // 2026-12-16 日本語版の当日施術＝脱毛を選んだ時だけ
+  $('sameCard').style.display = same ? '' : 'none';
+  if (!same && st.same.length) { clearK('same'); f = data(); }
   var hige = st.menu.indexOf('鬍鬚') >= 0, leg = st.menu.indexOf('全腿') >= 0, body = st.menu.indexOf('全身') >= 0, tall = M && (leg || body);   // 2026-12-15 身長180cm以上の加算は男性の料金表だけ
   $('higeCard').style.display = hige ? '' : 'none';
   $('tallCard').style.display = tall ? '' : 'none';
-  $('tallLbl').textContent = '（' + [leg ? '全腿 +200 元' : '', body ? '全身 +800 元' : ''].filter(Boolean).join('／') + '）';
+  $('tallLbl').textContent = '（' + [leg ? T('全腿 +200 元', '脚全部 +200元') : '', body ? T('全身 +800 元', '全身 +800元') : ''].filter(Boolean).join('／') + '）';
   if (!hige && st.hige.length) { clearK('hige'); f = data(); }
   if (!tall && st.tall.length) { clearK('tall'); f = data(); }
   var svc = f.menu.join('+') + (f.shave === '需要' ? '+剃毛服務' : '');
-  $('preview').textContent =
+  if (JA) $('preview').textContent =   // 日本語版＝日本語の予約必要事項と同じ項目（受付係が送る文と同じ形）
+    '●フルネーム：' + f.name + '\n●性別：' + (f.gender ? f.gender + '性' : '') + '\n●年齢：' + (f.age === '不便透露' ? '回答しない' : f.age + (/\d/.test(f.age) ? '歳' : '')) +
+    '\n●携帯番号：' + f.phone + '\n●希望メニュー：' + f.menu.join('、') +
+    (same ? '\n●当日施術：' + f.same : '') +
+    (tall ? '\n●身長：' + (f.tall === '是' ? '180cm以上' : f.tall === '否' ? '180cm未満' : '') : '') +
+    (f.memo ? '\n●備考：' + f.memo : '') +
+    '\n●ご予約日：' + (di ? di.label : '') + '\n●ご予約のお時間：' + f.time + '\n●お住まいの都市：' + f.city +
+    '\n●当店を何で知りましたか：' + f.src +
+    (hair ? '\n●脱毛禁忌事項：' + (f.c1 ? '確認済み' : '') : '');
+  else $('preview').textContent =
     '●姓名：' + f.name + '\n●性別：' + f.gender + '\n●年齡：' + f.age + (/\d/.test(f.age) ? '歲' : '') + '\n●手機號碼：' + f.phone + '\n●預約服務：' + svc +
-    (M && vio && f.shave ? '\n●店內協助刮毛：' + f.shave : '') +   // 2026-12-14 まるちゃん「足して」＝不需要も出す
+    (SH && f.shave ? '\n●店內協助刮毛：' + f.shave : '') +   // 2026-12-14 「足して」＝不需要も出す
     (tall ? '\n●身高：' + (f.tall === '是' ? '180公分以上' : f.tall === '否' ? '未滿180公分' : '') : '') +
     (f.memo ? '\n●備註：' + f.memo : '') +
     '\n●預約日期：' + (di ? di.label : '') + '\n●預約時間：' + f.time + '\n●居住城市：' + f.city +
@@ -694,28 +825,30 @@ function upd() {
   // 送信を押すまでは印を出さない。押した後は、入れた欄から印が消える。
   // 欄ごとに、その時の状況に合った言い方で出す（2026-12-14「状況に合わせて言い方変えろ」）
   var miss = [], K = function (k) { return document.querySelector('[data-k=' + k + ']'); };
-  if (!f.name) miss.push([$('name'), '請輸入姓名']);
-  if (!f.gender) miss.push([K('gender'), '請選擇性別']);
-  if (!agOk) miss.push([K('age'), '請選擇年齡']);
-  if (!phOk) miss.push([$('phone'), f.phone ? '手機號碼格式不正確，請重新輸入' : '請輸入手機號碼']);
-  if (closed) miss.push([$('dm'), '此日為公休日，請選擇其他日期']);
-  else if (!di && !f.time) miss.push([$('dm'), '請選擇預約日期與時間']);
-  else if (!di) miss.push([$('dm'), '請選擇預約日期']);
-  else if (!f.time) miss.push([$('dm'), '請選擇預約時間']);
-  if (!f.menu.length) miss.push([$('menuF'), '請選擇預約服務']);
-  if (M && vio && !f.shave) miss.push([K('shave'), '請選擇是否需要協助刮毛']);
+  if (!f.name) miss.push([$('name'), T('請輸入姓名', 'フルネームを入力してください')]);
+  if (!f.gender) miss.push([K('gender'), T('請選擇性別', '性別を選択してください')]);
+  if (!agOk) miss.push([K('age'), T('請選擇年齡', '年齢を選択してください')]);
+  if (!phOk) miss.push([$('phone'), f.phone ? T('手機號碼格式不正確，請重新輸入', '携帯番号の形式が正しくありません。もう一度入力してください') : T('請輸入手機號碼', '携帯番号を入力してください')]);
+  if (closed) miss.push([$('dm'), T('此日為公休日，請選擇其他日期', '定休日です。別の日を選択してください')]);
+  else if (!di && !f.time) miss.push([$('dm'), T('請選擇預約日期與時間', 'ご予約日とお時間を選択してください')]);
+  else if (!di) miss.push([$('dm'), T('請選擇預約日期', 'ご予約日を選択してください')]);
+  else if (!f.time) miss.push([$('dm'), T('請選擇預約時間', 'お時間を選択してください')]);
+  if (!f.menu.length) miss.push([$('menuF'), T('請選擇預約服務', 'ご希望のメニューを選択してください')]);
+  if (SH && !f.shave) miss.push([K('shave'), '請選擇是否需要協助刮毛']);
   if (stu && !stuItem()) {
     var o2 = (stuF ? st.stuF : st.stuM)[0];
-    miss.push([$('stuCard'), !o2 ? '請選擇學生方案' : stuF ? '請選擇S部位1處與L部位2處' : '請選擇3個鬍鬚部位']);
+    miss.push([$('stuCard'), !o2 ? T('請選擇學生方案', '学生応援プランを選択してください') : stuF ? T('請選擇S部位1處與L部位2處', 'S部位を1か所とL部位を2か所選択してください') : T('請選擇3個鬍鬚部位', '髭を3か所選択してください')]);
   }
-  if (mtOn && !st.mt[0]) miss.push([$('mtCard'), '請選擇松脂皮膚保養的部位']);
-  if (pfOn && !st.pf[0]) miss.push([$('pfCard'), '請選擇 Procell 臉部的種類']);
-  if (hei && !heiItem()) miss.push([$('heiCard'), !st.heiF[0] ? '請選擇平日方案' : /^A/.test(st.heiF[0]) ? '請選擇S部位1處與L部位2處' : '請選擇S部位1處']);
-  if (hige && !st.hige.length) miss.push([K('hige'), '請選擇鬍鬚除毛的範圍']);
-  if (tall && !f.tall) miss.push([K('tall'), '請選擇身高是否180公分以上']);
-  if (!f.city) miss.push([K('city'), st.city[0] === '其他' ? '請填寫居住城市' : '請選擇居住城市']);
-  if (!f.src) miss.push([K('src'), st.src[0] === '其他' ? '請填寫如何知道本店的內容' : '請選擇如何知道本店']);
-  if (!hair) {} else if (!f.c1 && !f.c2) miss.push([$('c1'), '請查看說明並勾選兩項確認事項']);
+  if (mtOn && !st.mt[0]) miss.push([$('mtCard'), T('請選擇松脂皮膚保養的部位', 'マツヤニホットケアの部位を選択してください')]);
+  if (pfOn && !st.pf[0]) miss.push([$('pfCard'), T('請選擇 Procell 臉部的種類', 'プロセル 顔の種類を選択してください')]);
+  if (hei && !heiItem()) miss.push([$('heiCard'), !st.heiF[0] ? T('請選擇平日方案', '平日限定 夕方までプランを選択してください') : /^A/.test(st.heiF[0]) ? T('請選擇S部位1處與L部位2處', 'S部位を1か所とL部位を2か所選択してください') : T('請選擇S部位1處', 'S部位を1か所選択してください')]);
+  if (hige && !st.hige.length) miss.push([K('hige'), T('請選擇鬍鬚除毛的範圍', '髭脱毛の範囲を選択してください')]);
+  if (tall && !f.tall) miss.push([K('tall'), T('請選擇身高是否180公分以上', '身長が180cm以上かどうかを選択してください')]);
+  if (!f.city) miss.push([K('city'), st.city[0] === '其他' ? T('請填寫居住城市', 'お住まいの都市をご記入ください') : T('請選擇居住城市', 'お住まいの都市を選択してください')]);
+  if (!f.src) miss.push([K('src'), st.src[0] === '其他' ? T('請填寫如何知道本店的內容', '当店を何で知ったかをご記入ください') : T('請選擇如何知道本店', '当店を何で知ったかを選択してください')]);
+  if (same && !f.same) miss.push([K('same'), '当日の脱毛の施術を希望されるか選択してください']);
+  if (!hair) {} else if (JA) { if (!f.c1) miss.push([$('c1'), '説明を確認して、チェックを付けてください']); }
+  else if (!f.c1 && !f.c2) miss.push([$('c1'), '請查看說明並勾選兩項確認事項']);
   else if (!f.c1) miss.push([$('c1'), '請查看說明並勾選「除毛禁忌事項」']);
   else if (!f.c2) miss.push([$('c1'), '請查看說明並勾選「除毛前確認事項」']);
   missCards = miss.map(function (m) { var c = m[0].closest('.card'); c.setAttribute('data-miss', m[1]); return c; });
@@ -724,8 +857,8 @@ function upd() {
 }
 // 送る前に「この内容で間違いありませんか？」を出す（2026-12-14「まちがいない？送信する的な」）
 var cf = document.createElement('div'); cf.className = 'cf';
-cf.innerHTML = '<div class="bx"><div class="q">請確認以下內容是否正確</div><pre id="cfTxt"></pre>' +
-  '<button class="go" id="cfGo">確認無誤，送出</button><button class="bk" id="cfBack">返回修改</button></div>';
+cf.innerHTML = '<div class="bx"><div class="q">' + T('請確認以下內容是否正確', '以下の内容でよろしいでしょうか？') + '</div><pre id="cfTxt"></pre>' +
+  '<button class="go" id="cfGo">' + T('確認無誤，送出', 'この内容で送信する') + '</button><button class="bk" id="cfBack">' + T('返回修改', '戻って修正する') + '</button></div>';
 document.body.appendChild(cf);
 $('send').addEventListener('click', function () {
   upd();
@@ -741,7 +874,7 @@ $('cfBack').addEventListener('click', function () { cf.style.display = 'none'; }
 $('cfGo').addEventListener('click', function () {
   cf.style.display = 'none';
   var b = $('send');
-  b.disabled = true; b.textContent = '傳送中…';
+  b.disabled = true; b.textContent = T('傳送中…', '送信中…');
   fetch(RECEIVER, { method: 'POST', body: JSON.stringify({ a: 'put', t: TOKEN, f: data() }) })
     .then(function (r) { return r.json(); })
     .then(function (r) {
@@ -750,19 +883,19 @@ $('cfGo').addEventListener('click', function () {
         try { localStorage.removeItem(SAVE_KEY); } catch (e) {}
         window.scrollTo(0, 0);
       } else {
-        alert(r && r.error === 'busy' ? '目前填寫人數較多，請稍後再試一次🙇' : '傳送失敗，請稍後再試一次🙇');
-        b.textContent = '送出預約資料'; b.disabled = false; upd();
+        alert(r && r.error === 'busy' ? T('目前填寫人數較多，請稍後再試一次🙇', 'ただいま込み合っております。しばらくしてから、もう一度送信してください🙇') : T('傳送失敗，請稍後再試一次🙇', '送信できませんでした。しばらくしてから、もう一度送信してください🙇'));
+        b.textContent = T('送出預約資料', '送信'); b.disabled = false; upd();
       }
     })
     .catch(function () {
-      alert('傳送失敗，請確認網路連線後再試一次🙇');
-      b.textContent = '送出預約資料'; b.disabled = false; upd();
+      alert(T('傳送失敗，請確認網路連線後再試一次🙇', '送信できませんでした。通信環境をご確認のうえ、もう一度送信してください🙇'));
+      b.textContent = T('送出預約資料', '送信'); b.disabled = false; upd();
     });
 });
 // ===== 說明はページの中で見せる（2026-12-14「開いた後どうすればいいか分からない」）=====
 // 別のページへ行かせない。画像を重ねて出し、下の大きなボタンで閉じると同時にチェックが付く。
 var pop = document.createElement('div'); pop.className = 'pop';
-pop.innerHTML = '<div class="sc"><img id="popImg" alt=""><button class="ok" id="popOk">我已確認，回到填寫</button></div>';   // 画像のすぐ下にボタン（2026-12-14「はなれすぎ」）
+pop.innerHTML = '<div class="sc"><img id="popImg" alt=""><button class="ok" id="popOk">' + T('我已確認，回到填寫', '確認しました。入力に戻る') + '</button></div>';   // 画像のすぐ下にボタン（2026-12-14「はなれすぎ」）
 document.body.appendChild(pop);
 var popFor = '';
 Array.prototype.forEach.call(document.querySelectorAll('a.see'), function (a) {
@@ -796,7 +929,7 @@ function loadForm() {
   var o; try { o = JSON.parse(localStorage.getItem(SAVE_KEY) || 'null'); } catch (e) { o = null; }
   if (!o || !o.st || Date.now() - (o.at || 0) > 7 * 864e5) return;
   var g = (o.st.gender || [])[0];
-  if (g) { var gc = Array.prototype.filter.call(document.querySelectorAll('.chips[data-k=gender] .chip'), function (x) { return x.textContent === g; })[0]; if (gc) gc.click(); }
+  if (g) { var gc = Array.prototype.filter.call(document.querySelectorAll('.chips[data-k=gender] .chip'), function (x) { return val(x) === g; })[0]; if (gc) gc.click(); }
   Object.keys(o.st).forEach(function (k) {
     if (k === 'gender') return;
     (o.st[k] || []).forEach(function (val) {
