@@ -670,7 +670,7 @@ function upd() {
   $('warnM').style.display = (M && vio) ? '' : 'none';
   $('warnF').style.display = (!M && vio) ? '' : 'none';
   $('vioF').style.display = (!M && vio) ? '' : 'none';   // 2026-12-15 まるちゃん「VIOがおされてないのに」＝VIO教學も女性でVIO（學生B・C方案を含む）を選んだ時だけ
-  var hige =st.menu.indexOf('鬍鬚') >= 0, leg = st.menu.indexOf('全腿') >= 0, body = st.menu.indexOf('全身') >= 0, tall = M && (leg || body);   // 2026-12-15 身長180cm以上の加算は男性の料金表だけ
+  var hige = st.menu.indexOf('鬍鬚') >= 0, leg = st.menu.indexOf('全腿') >= 0, body = st.menu.indexOf('全身') >= 0, tall = M && (leg || body);   // 2026-12-15 身長180cm以上の加算は男性の料金表だけ
   $('higeCard').style.display = hige ? '' : 'none';
   $('tallCard').style.display = tall ? '' : 'none';
   $('tallLbl').textContent = '（' + [leg ? '全腿 +200 元' : '', body ? '全身 +800 元' : ''].filter(Boolean).join('／') + '）';
