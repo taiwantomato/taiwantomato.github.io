@@ -39,6 +39,19 @@
   .tmsel select{flex:1}
   .tmsel span{font-size:16px}
   .chip.on{background:#ff6a3d;border-color:#ff6a3d;color:#fff;font-weight:700}
+  /* 2026-12-15 まるちゃん「A案。其他は三行目の一番右で、押すと左の選択肢が消えて広がる」 */
+  .pillin{display:none;flex:1 1 100%;align-items:center;background:#fff;border:2px solid #ff6a3d;border-radius:999px;padding:2px 4px 2px 14px;gap:6px}
+  .pillin span{color:#ff6a3d;font-weight:700;white-space:nowrap}
+  .pillin input[type=text]{flex:1;min-width:0;border:none;padding:7px 0;font-size:16px;background:transparent}
+  .pillin input[type=text]:focus{border:none}
+  .pillin button{border:none;border-radius:999px;font-weight:700;font-size:14px;cursor:pointer;font-family:inherit}
+  .pillin .ok{background:#ff6a3d;color:#fff;padding:7px 14px}
+  .pillin .x{background:#138a43;color:#fff;padding:7px 12px}   /* 2026-12-15 まるちゃん「✕より取消しボタンがいい」 */
+  /* 2026-12-15 まるちゃん「其他はNailの右」＝この行は折り返さない（スマホの幅でも4つ1行に収める） */
+  .chips+.chips{margin-top:8px}   /* 2026-12-15 まるちゃん「上下つまりすぎ」＝行を分けた選択肢の間も、行の中と同じ8pxあける */
+  .chips.row1{flex-wrap:nowrap;gap:6px}
+  .chips.row1 .chip{font-size:14px;padding:8px 9px;white-space:nowrap}
+  @media (max-width:390px){.chips.row1{gap:5px}.chips.row1 .chip{font-size:13px;padding:8px 7px}}
   .cat{font-size:12px;color:var(--sub);margin:10px 0 6px}
   .chk{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}
   .chk:first-of-type{border-top:none}
@@ -154,11 +167,13 @@
     </div>
     </div>
     <div id="menuM" style="display:none">
+    <!-- 2026-12-15 まるちゃん「この上に日式脱毛のタイトル／この上にフェイシャルのタイトル／その他の脱毛部位」 -->
+    <div class="cat">日式除毛</div>
     <div class="chips" data-k="menu">
       <div class="chip">VBO</div><div class="chip">鬍鬚</div><div class="chip">腋下</div><div class="chip">全腿</div><div class="chip">學生方案</div>
     </div>
     <!-- 「其他」は2026-12-14「一旦隠して」で隠し、同日まるちゃん「重複してるよ」で男性の其他からVIOを外した（上のVBOと同じ）。「鬍鬚＋眉毛套組」「VBO 體驗價」も「いらない」で外した。同日まるちゃん「全腿と水飛梭の間にその他のセレクトを入れて戻して」で戻した -->
-    <div class="chips"><div class="chip more" id="moreM">其他 ▼</div></div>
+    <div class="chips"><div class="chip more" id="moreM">其他除毛部位 ▼</div></div>
     <div id="otherM" class="other" style="display:none">
       <div class="cat">上半身</div>
       <div class="chips" data-k="menu">
@@ -171,9 +186,11 @@
         <div class="chip">腳趾腳背</div><div class="chip">全身</div>
       </div>
     </div>
-    <div class="chips" data-k="menu">
-      <div class="chip">水飛梭＋奈米微電流</div><div class="chip">Procell 臉部</div><div class="chip">Procell 頭皮</div><div class="chip">日式眉毛設計</div>
-    </div>
+    <!-- 2026-12-15 まるちゃん「2行目プロセル顔・プロセル頭、3行目眉」＝1行に1種類ずつ並べる -->
+    <div class="cat">臉部保養</div>
+    <div class="chips" data-k="menu"><div class="chip">水飛梭＋奈米微電流</div></div>
+    <div class="chips" data-k="menu"><div class="chip">Procell 臉部</div><div class="chip">Procell 頭皮</div></div>
+    <div class="chips" data-k="menu"><div class="chip">日式眉毛設計</div></div>
     </div>
   </div>
 
@@ -235,8 +252,8 @@
   </div>
 
   <div class="card">
-    <div class="lbl">其他部位・備註 <span class="opt">選填</span></div>
-    <input type="text" id="memo" maxlength="40" placeholder="例：也想做臉部">
+    <div class="lbl">備註 <span class="opt">選填</span></div><!-- 2026-12-15 まるちゃん「その他部位はいらない　備考だけ」 -->
+    <input type="text" id="memo" maxlength="40" placeholder="例：皮膚比較敏感">
   </div>
 
   <div class="card">
@@ -258,19 +275,19 @@
 
   <div class="card">
     <div class="lbl">居住城市 <span class="req">必填</span></div>
-    <div class="chips" data-k="city" data-single>
+    <div class="chips row1" data-k="city" data-single>
       <div class="chip">台北市</div><div class="chip">新北市</div><div class="chip">桃園市</div>
-      <div class="chip">基隆市</div><div class="chip">其他</div>
+      <div class="chip" data-v="其他">其他</div>
+      <!-- 2026-12-15 まるちゃん「居住城市も其他を押すと入力欄」 --><div class="pillin" id="cityPill"><span>其他：</span><input type="text" id="cityOther" maxlength="30" placeholder="例：台中市"><button type="button" class="ok">確定</button><button type="button" class="x">取消</button></div>
     </div>
   </div>
 
   <div class="card">
     <div class="lbl">如何知道本店？ <span class="req">必填</span></div>
-    <div class="chips" data-k="src" data-single>
-      <div class="chip">Instagram廣告</div><div class="chip">LINE廣告</div><div class="chip">Google Maps</div>
-      <div class="chip">朋友介紹</div><div class="chip">路過</div><div class="chip">住在附近</div>
-      <div class="chip">網路搜尋</div><div class="chip">Threads</div><div class="chip">美甲（Nail）</div><div class="chip">其他</div>
-    </div>
+    <!-- 2026-12-15 まるちゃん「網路搜尋・美甲・其他は三行目（Hua Nail）。其他を押したら内容記入欄を出す」 -->
+    <div class="chips row1" data-k="src" data-single><div class="chip">Instagram廣告</div><div class="chip">LINE廣告</div><div class="chip">Google Maps</div></div>
+    <div class="chips row1" data-k="src" data-single><div class="chip">網路搜尋</div><div class="chip">朋友介紹</div><div class="chip">路過</div><div class="chip">住在附近</div></div>
+    <div class="chips row1" data-k="src" data-single><div class="chip">Threads</div><div class="chip">美甲（Hua Nail）</div><div class="chip" data-v="其他">其他</div><div class="pillin" id="srcPill"><span>其他：</span><input type="text" id="srcOther" maxlength="30" placeholder="請填寫"><button type="button" class="ok">確定</button><button type="button" class="x">取消</button></div></div>
   </div>
 
 
@@ -342,7 +359,7 @@ $('dm').addEventListener('change', function () { fillDays(); upd(); });
 // 男性の「其他」＝押すと残りの部位・方案が開く。選んだ数をボタンに出す（選んでいる間は閉じない）
 function moreLabel() {
   var n = document.querySelectorAll('#otherM .chip.on').length, open = $('otherM').style.display !== 'none';
-  $('moreM').textContent = '其他' + (n ? '（已選' + n + '）' : '') + (open ? ' ▲' : ' ▼');
+  $('moreM').textContent = '其他除毛部位' + (n ? '（已選' + n + '）' : '') + (open ? ' ▲' : ' ▼');
 }
 $('moreM').addEventListener('click', function () {
   var open = $('otherM').style.display !== 'none';
@@ -368,7 +385,7 @@ document.querySelectorAll('.chips').forEach(function (g) {
   var k = g.getAttribute('data-k'), single = g.hasAttribute('data-single');
   g.querySelectorAll('.chip').forEach(function (c) {
     c.addEventListener('click', function () {
-      var v = c.textContent;
+      var v = c.getAttribute('data-v') || c.textContent;
       if (single) {
         document.querySelectorAll('.chips[data-k=' + k + '] .chip').forEach(function (x) { x.classList.remove('on'); });
         st[k] = [v]; c.classList.add('on');
@@ -391,7 +408,7 @@ document.querySelectorAll('.chips').forEach(function (g) {
     });
   });
 });
-['name', 'phone', 'memo'].forEach(function (i) { $(i).addEventListener('input', upd); });
+['name', 'phone', 'memo', 'srcOther', 'cityOther'].forEach(function (i) { $(i).addEventListener('input', upd); });
 ['dd', 'c1', 'c2', 'oh', 'om'].forEach(function (i) { $(i).addEventListener('change', upd); });
 
 function dateInfo() {
@@ -420,6 +437,40 @@ function stuItem() {
   }
   return '學生' + L + '方案（' + body + '）';
 }
+// 「其他」＝押すと同じ行の選択肢が消えて、入力欄が横いっぱいに広がる（2026-12-15 まるちゃん A案）。
+//   確定で閉じて「其他：◯◯」のボタンに戻る。✕で取り消し。書いた内容は確定を押さなくても使う（押し忘れで消えないように）。
+function otherChip(k) { return document.querySelector('.chips[data-k=' + k + '] .chip[data-v="其他"]'); }
+function otherVal(k) {
+  if (st[k][0] !== '其他') return st[k][0] || '';
+  var v = $(k + 'Other').value.trim();
+  return v ? '其他：' + v : '';
+}
+function openOther(k) {
+  var c = otherChip(k);
+  Array.prototype.forEach.call(c.parentNode.querySelectorAll('.chip'), function (x) { x.style.display = 'none'; });
+  $(k + 'Pill').style.display = 'flex';
+  $(k + 'Other').focus();
+}
+function closeOther(k) {
+  var c = otherChip(k), v = $(k + 'Other').value.trim();
+  Array.prototype.forEach.call(c.parentNode.querySelectorAll('.chip'), function (x) { x.style.display = ''; });
+  $(k + 'Pill').style.display = 'none';
+  c.textContent = (st[k][0] === '其他' && v) ? '其他：' + v : '其他';
+}
+['src', 'city'].forEach(function (k) {
+  document.querySelectorAll('.chips[data-k=' + k + '] .chip').forEach(function (c) {
+    c.addEventListener('click', function () { if (c === otherChip(k)) openOther(k); else closeOther(k); });
+  });
+  var P = $(k + 'Pill');
+  P.querySelector('.ok').addEventListener('click', function () {
+    if (!$(k + 'Other').value.trim()) { $(k + 'Other').focus(); return; }
+    closeOther(k); upd();
+  });
+  P.querySelector('.x').addEventListener('click', function () {
+    $(k + 'Other').value = ''; clearK(k); closeOther(k); upd();
+  });
+  $(k + 'Other').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); P.querySelector('.ok').click(); } });
+});
 function clearK(k) { st[k] = []; document.querySelectorAll('.chips[data-k=' + k + '] .chip.on').forEach(function (x) { x.classList.remove('on'); }); }
 function data() {
   var di = dateInfo();
@@ -427,7 +478,7 @@ function data() {
     name: $('name').value.trim(), gender: st.gender[0] || '', age: st.age[0] || '', phone: $('phone').value.replace(/\D/g, ''),
     menu: st.menu.map(function (x) { return x === '鬍鬚' ? '鬍鬚' + higeOf() : x === '學生方案' ? (stuItem() || '學生方案') : x; }), shave: st.shave[0] || '', tall: st.tall[0] || '', memo: $('memo').value.trim(),
     date: di ? di.iso : '', time: tmVal(),
-    city: st.city[0] || '', src: st.src[0] || '', c1: $('c1').checked, c2: $('c2').checked
+    city: otherVal('city'), src: otherVal('src'), c1: $('c1').checked, c2: $('c2').checked
   };
 }
 var tried = false, missCards = [];
@@ -500,8 +551,8 @@ function upd() {
   }
   if (hige && !st.hige.length) miss.push([K('hige'), '請選擇鬍鬚除毛的範圍']);
   if (tall && !f.tall) miss.push([K('tall'), '請選擇身高是否180公分以上']);
-  if (!f.city) miss.push([K('city'), '請選擇居住城市']);
-  if (!f.src) miss.push([K('src'), '請選擇如何知道本店']);
+  if (!f.city) miss.push([K('city'), st.city[0] === '其他' ? '請填寫居住城市' : '請選擇居住城市']);
+  if (!f.src) miss.push([K('src'), st.src[0] === '其他' ? '請填寫如何知道本店的內容' : '請選擇如何知道本店']);
   if (!f.c1 && !f.c2) miss.push([$('c1'), '請查看說明並勾選兩項確認事項']);
   else if (!f.c1) miss.push([$('c1'), '請查看說明並勾選「除毛禁忌事項」']);
   else if (!f.c2) miss.push([$('c1'), '請查看說明並勾選「除毛前確認事項」']);
@@ -574,7 +625,7 @@ function saveForm() {
   if (!TOKEN) return;
   try {
     var o = { at: Date.now(), st: st, v: {} };
-    ['name', 'phone', 'memo', 'dm', 'dd', 'oh', 'om'].forEach(function (i) { o.v[i] = $(i).value; });
+    ['name', 'phone', 'memo', 'srcOther', 'cityOther', 'dm', 'dd', 'oh', 'om'].forEach(function (i) { o.v[i] = $(i).value; });
     o.v.c1 = $('c1').checked; o.v.c2 = $('c2').checked;
     localStorage.setItem(SAVE_KEY, JSON.stringify(o));
   } catch (e) {}
@@ -589,11 +640,12 @@ function loadForm() {
     (o.st[k] || []).forEach(function (val) {
       var box = k === 'menu' ? (g === '女' ? '#menuF ' : '#menuM ') : '';   // 性別が空の時は男性の一覧（setMenu と同じ）
       Array.prototype.forEach.call(document.querySelectorAll(box + '.chips[data-k=' + k + '] .chip'), function (x) {
-        if (x.textContent === val && !x.classList.contains('on')) x.click();
+        if ((x.getAttribute('data-v') || x.textContent) === val && !x.classList.contains('on')) x.click();
       });
     });
   });
-  ['name', 'phone', 'memo'].forEach(function (i) { if (o.v[i]) $(i).value = o.v[i]; });
+  ['name', 'phone', 'memo', 'srcOther', 'cityOther'].forEach(function (i) { if (o.v[i]) $(i).value = o.v[i]; });
+  ['src', 'city'].forEach(function (k) { if (st[k][0] === '其他' && $(k + 'Other').value.trim()) closeOther(k); });
   if (o.v.dm) { $('dm').value = o.v.dm; fillDays(); if (o.v.dd) $('dd').value = o.v.dd; }
   if (o.v.oh) $('oh').value = o.v.oh;
   if (o.v.om) $('om').value = o.v.om;
