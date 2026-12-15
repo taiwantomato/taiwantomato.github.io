@@ -187,6 +187,45 @@
     <div class="links">☆鬍鬚範圍圖・價格 👉 <a href="https://bit.ly/BeardC" target="_blank" rel="noopener">查看</a></div>
   </div>
 
+  <!-- 2026-12-15 まるちゃん「学生プランを選んだ時は部位を選ばせないと。しかもABCもあるでしょ？」＝學生方案を選んだ時だけ出す。
+       中身は料金表の学生応援プラン（男＝x.gd/mgT53・女＝x.gd/ZGU2Q の原文）。送る文は「學生B方案（小腿＋VIO）」の形＝ズコの変換が料金表のプランに当てる -->
+  <div class="card" id="stuCard" style="display:none">
+    <div id="stuMBox">
+      <div class="shaveQ">請選擇學生方案 <span class="req">必填</span></div>
+      <div class="chips" data-k="stuM" data-single>
+        <div class="chip">A 腋下＋鬍鬚任選3個部位</div><div class="chip">B 小腿＋全臉鬍鬚</div><div class="chip">B 手肘以下＋全臉鬍鬚</div>
+        <div class="chip">C 全腿＋全臉鬍鬚</div><div class="chip">C 全手臂＋腋下＋全臉鬍鬚</div>
+      </div>
+      <div id="stuMhBox" style="display:none">
+        <div class="shaveQ" style="margin-top:12px">請選擇3個鬍鬚部位</div>
+        <div class="chips" data-k="stuMh">
+          <div class="chip">A 臉頰・鬢角</div><div class="chip">B 鼻子下方</div><div class="chip">C 下巴</div><div class="chip">D 下巴以下</div>
+        </div>
+        <div class="links">☆鬍鬚範圍圖 👉 <a href="https://bit.ly/BeardC" target="_blank" rel="noopener">查看</a></div>
+      </div>
+      <div class="links">※限25歲以下學生・平日（二～五）16:00前入店</div>
+    </div>
+    <div id="stuFBox">
+      <div class="shaveQ">請選擇學生方案 <span class="req">必填</span></div>
+      <div class="chips" data-k="stuF" data-single>
+        <div class="chip">A S部位1處＋L部位2處</div><div class="chip">B 小腿＋VIO</div><div class="chip">B 手肘以下＋VIO</div>
+        <div class="chip">C 全腿＋VIO</div><div class="chip">C 全手臂＋腋下＋VIO</div>
+      </div>
+      <div id="stuFaBox" style="display:none">
+        <div class="shaveQ" style="margin-top:12px">S部位（選1處）</div>
+        <div class="chips" data-k="stuFs" data-single>
+          <div class="chip">腋下</div><div class="chip">後頸</div><div class="chip">肚臍周圍</div><div class="chip">膝蓋</div>
+          <div class="chip">手指手背</div><div class="chip">腳趾腳背</div><div class="chip">乳暈</div>
+        </div>
+        <div class="shaveQ" style="margin-top:12px">L部位（選2處）</div>
+        <div class="chips" data-k="stuFl">
+          <div class="chip">大腿</div><div class="chip">小腿</div><div class="chip">手肘以下</div>
+        </div>
+      </div>
+      <div class="links">※限25歲以下學生・平日 二、四 17:30前／三、五 16:00前入店</div>
+    </div>
+  </div>
+
   <!-- 2026-12-14 まるちゃん「足か何か180cm以上だと云々があったよね」＝全腿＋200元・全身＋800元（料金表）。全腿・全身を選んだ時だけ出す -->
   <div class="card" id="tallCard" style="display:none">
     <div class="shaveQ">身高是否180公分以上？<span id="tallLbl"></span> <span class="req">必填</span></div>
@@ -263,7 +302,7 @@ var TOKEN = (location.search.match(/[?&]t=([a-z0-9]{12})(?:&|$)/) || [])[1] || '
 var WD = ['日', '一', '二', '三', '四', '五', '六'];
 var CLOSED = [0, 1];   // 週日・週一公休（共通\business_day.py と同じ）
 var $ = function (id) { return document.getElementById(id); };
-var st = { gender: [], age: [], menu: [], shave: [], hige: [], tall: [], city: [], src: [] };
+var st = { gender: [], age: [], menu: [], shave: [], hige: [], tall: [], stuM: [], stuMh: [], stuF: [], stuFs: [], stuFl: [], city: [], src: [] };
 
 if (!TOKEN) {
   $('form').style.display = 'none'; $('foot').style.display = 'none'; $('bad').style.display = '';
@@ -366,12 +405,27 @@ function higeOf() {   // 「全部」か、選んだ記号をつなげた物（�
   if (st.hige.some(function (x) { return x.indexOf('全部') === 0; })) return '全部';
   return st.hige.map(function (x) { return x.charAt(0); }).sort().join('');
 }
+// 學生方案で選んだ中身を、送る1行にする（例：學生B方案（小腿＋VIO）／學生A方案（腋下＋鬍鬚ABC））。決まっていなければ空
+function stuItem() {
+  var F = st.gender[0] === '女', o = (F ? st.stuF : st.stuM)[0] || '';
+  if (!o) return '';
+  var L = o.charAt(0), body = o.slice(2).replace('全手臂', '手臂');
+  if (L === 'A' && !F) {
+    if (st.stuMh.length !== 3) return '';
+    return '學生A方案（腋下＋鬍鬚' + st.stuMh.map(function (x) { return x.charAt(0); }).sort().join('') + '）';
+  }
+  if (L === 'A' && F) {
+    if (st.stuFs.length !== 1 || st.stuFl.length !== 2) return '';
+    return '學生A方案（' + [st.stuFs[0]].concat(st.stuFl).join('＋') + '）';
+  }
+  return '學生' + L + '方案（' + body + '）';
+}
 function clearK(k) { st[k] = []; document.querySelectorAll('.chips[data-k=' + k + '] .chip.on').forEach(function (x) { x.classList.remove('on'); }); }
 function data() {
   var di = dateInfo();
   return {
     name: $('name').value.trim(), gender: st.gender[0] || '', age: st.age[0] || '', phone: $('phone').value.replace(/\D/g, ''),
-    menu: st.menu.map(function (x) { return x === '鬍鬚' ? '鬍鬚' + higeOf() : x; }), shave: st.shave[0] || '', tall: st.tall[0] || '', memo: $('memo').value.trim(),
+    menu: st.menu.map(function (x) { return x === '鬍鬚' ? '鬍鬚' + higeOf() : x === '學生方案' ? (stuItem() || '學生方案') : x; }), shave: st.shave[0] || '', tall: st.tall[0] || '', memo: $('memo').value.trim(),
     date: di ? di.iso : '', time: tmVal(),
     city: st.city[0] || '', src: st.src[0] || '', c1: $('c1').checked, c2: $('c2').checked
   };
@@ -395,6 +449,23 @@ function upd() {
     st.shave = []; document.querySelectorAll('.chips[data-k=shave] .chip.on').forEach(function (x) { x.classList.remove('on'); });
     f.shave = '';
   }
+  // 學生方案＝選んだ時だけ方案の中身を選ばせる（2026-12-15）。外した・性別を変えた時は中身も外す
+  var stu = st.menu.indexOf('學生方案') >= 0, stuF = st.gender[0] === '女';
+  $('stuCard').style.display = stu ? '' : 'none';
+  $('stuMBox').style.display = stuF ? 'none' : '';
+  $('stuFBox').style.display = stuF ? '' : 'none';
+  if (!stu || stuF) ['stuM', 'stuMh'].forEach(function (k) { if (st[k].length) clearK(k); });
+  if (!stu || !stuF) ['stuF', 'stuFs', 'stuFl'].forEach(function (k) { if (st[k].length) clearK(k); });
+  var stuMA = /^A/.test(st.stuM[0] || ''), stuFA = /^A/.test(st.stuF[0] || '');
+  $('stuMhBox').style.display = stuMA ? '' : 'none';
+  $('stuFaBox').style.display = stuFA ? '' : 'none';
+  if (!stuMA && st.stuMh.length) clearK('stuMh');
+  if (!stuFA) ['stuFs', 'stuFl'].forEach(function (k) { if (st[k].length) clearK(k); });
+  f = data();
+  vio = f.menu.some(function (x) { return /VBO|VIO/.test(x); });   // 女性の學生B・C方案はVIO入り＝刮毛の質問を出す
+  $('shaveCard').style.display = vio ? '' : 'none';
+  $('warnM').style.display = (M && vio) ? '' : 'none';
+  $('warnF').style.display = (!M && vio) ? '' : 'none';
   var hige = st.menu.indexOf('鬍鬚') >= 0, leg = st.menu.indexOf('全腿') >= 0, body = st.menu.indexOf('全身') >= 0, tall = leg || body;
   $('higeCard').style.display = hige ? '' : 'none';
   $('tallCard').style.display = tall ? '' : 'none';
@@ -423,6 +494,10 @@ function upd() {
   else if (!f.time) miss.push([$('dm'), '請選擇預約時間']);
   if (!f.menu.length) miss.push([$('menuF'), '請選擇預約服務']);
   if (vio && !f.shave) miss.push([K('shave'), '請選擇是否需要協助刮毛']);
+  if (stu && !stuItem()) {
+    var o2 = (stuF ? st.stuF : st.stuM)[0];
+    miss.push([$('stuCard'), !o2 ? '請選擇學生方案' : stuF ? '請選擇S部位1處與L部位2處' : '請選擇3個鬍鬚部位']);
+  }
   if (hige && !st.hige.length) miss.push([K('hige'), '請選擇鬍鬚除毛的範圍']);
   if (tall && !f.tall) miss.push([K('tall'), '請選擇身高是否180公分以上']);
   if (!f.city) miss.push([K('city'), '請選擇居住城市']);
