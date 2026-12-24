@@ -336,12 +336,12 @@
   <!-- 2026-12-15 「これ脱毛えらばなくてもでるの？」→「全部OK」＝脱毛を1つでも選んだ時だけ出す・出ていない時は必須にしない -->
   <div class="card" id="chkCard" style="display:none">
     <div class="lbl">請確認以下事項 <span class="req">必填</span></div>
-    <label class="chk"><input type="checkbox" id="c1"><span>我已確認除毛禁忌事項<br><a href="#" class="see" data-img="img/contra.jpg" data-for="c1">查看說明</a></span></label>
-    <label class="chk" id="c2row"><input type="checkbox" id="c2"><span>我已確認除毛前確認事項<br><a href="#" id="c2link" class="see" data-img="img/check_f.jpg" data-for="c2">查看說明</a></span></label>
+    <label class="chk"><input type="checkbox" id="c1"><span>我已確認除毛禁忌事項<br><a href="#" class="see" data-txt="c1" data-for="c1">查看確認事項</a></span></label>
+    <label class="chk" id="c2row"><input type="checkbox" id="c2"><span>我已確認除毛前確認事項<br><a href="#" id="c2link" class="see" data-txt="c2f" data-for="c2">查看確認事項</a></span></label>
     <div class="links" id="linksF"><span id="shaveF">☆除毛前「安全的刮毛方式」教學 👉 <a href="https://bit.ly/TTShaveC" target="_blank" rel="noopener">查看</a><br></span>
       <span id="vioF">☆VIO部位除毛教學 👉 <a href="https://bit.ly/VIOshaveC" target="_blank" rel="noopener">查看</a></span></div>
     <!-- 2026-12-15 女性版：女性の除毛前確認事項の画像「僅限背部與私密處的O部位可由本店協助刮」に合わせる（「これはあっていいだろ」） -->
-    <div class="warn hot" id="warnF" style="display:none">⚠️ VIO的O部位由本店協助刮毛，<b>請您於來店前自行刮除V與I部位的毛髮</b>即可。<br><br>※生理期、懷孕期和哺乳期女性不得進行VIO除毛</div>
+    <div class="warn hot" id="warnF" style="display:none">⚠️ VIO的O部位由本店協助刮毛，<b>請您於來店前自行刮除V與I部位的毛髮</b>即可。<br><br>※生理期、懷孕期和哺乳期的女性，為了安全起見，我們會請您暫緩進行VIO除毛</div>
     <div class="warn hot" id="warnM" style="display:none">⚠️ VBO的O部位由本店協助刮毛，<b>請您於來店前自行刮除V與B部位的毛髮</b>即可。<br><br>🪒 若無法自行刮除VB部位的毛髮，<b>可另外加價 500 元，由店內協助刮毛</b>。</div>
   </div>
 
@@ -491,7 +491,72 @@ var JA_HAIR = { id: 'c1', n: '脱毛', t: '禁忌事項', h: '<p>当店の脱毛
   '<h4>以下の症状をお持ちの方</h4><p><b>●皮膚・アレルギー</b></p>' + li(['アトピー性皮膚炎', 'ケロイド症', '皮膚疾患', '紫外線（日光）アレルギー']) +
   '<p><b>●血液・免疫</b></p>' + li(['膠原病', '血液の病気', '血友病', '血小板減少症', '糖尿病<br>※糖尿病は、主治医から美容施術を止められていなければ施術可能です。ご予約時にお知らせください。']) +
   '<p><b>●神経・循環器</b></p>' + li(['てんかん', '心臓疾患']) };
-function chkOn() { return JA ? JA_CHK.filter(function (k) { return st.menu.indexOf(k.v) >= 0; }) : []; }   // 今選んでいるメニューの確認事項
+// ===== 中国語版の事前確認事項（2026-12-24）＝日本語版と同じ動き。文は今LINEで案内している中国語の案内（問合せ回答集・各メニューの確認事項のページ）=====
+// 言い方の使い分け：時間がたっても変わらない事情が入る物＝避免、一時的な事情だけの物＝暫緩
+var ZP = '<p><b>如有以下情況，為了安全起見，我們會請您避免進行本療程，預約前敬請確認。</b></p>';
+var ZP_TAIL = '<p>＊若上述情況改善後，可能就可以接受此療程。<br>＊若您有上述以外的疑慮，建議您諮詢醫師。</p>';
+var ZP_PREP = '<h4>事前準備與術後注意事項</h4><p><b>為了讓您安心接受療程，請確認以下內容後再進行預約。</b></p>';
+var ZH_CHK = [
+  { v: '水飛梭＋奈米微電流', id: 'k_hyd', n: '水飛梭＋奈米微電流', h: ZP + '<h4>禁忌事項</h4>' +
+    '<p><b>●懷孕或哺乳中的女性</b></p><p><b>●有皮膚相關疾病或體質者</b></p>' +
+    li(['嚴重異位性皮膚炎', '蟹足腫體質', '嚴重敏感性肌膚', '對日光過敏', '正在進行皮膚治療', '皮膚感染（如單純皰疹、膿痂疹、扁平疣等）', '有發炎或損傷的皮膚（如皮膚炎、曬傷後、除毛或刮毛後等）']) +
+    '<p><b>●有免疫系統或過敏相關疾病者</b></p>' + li(['膠原病', '自體免疫疾病', '阿斯匹靈性氣喘', '對阿斯匹靈過敏者']) +
+    '<p><b>●有眼部、心臟或內臟疾病者</b></p>' + li(['糖尿病<br>※糖尿病患者，若主治醫師未禁止您接受美容療程，即可進行施術。預約時請告知我們。', '慢性疾病如肺炎等', '結膜炎', '重度心臟病', '有使用心律調節器者']) +
+    '<p><b>●關於過往療程或正在就診的情況</b></p>' + li(['過去接受醫學換膚療程時出現過強烈反應者', '六個月內曾接受臉部整形手術者', '因皮膚疾病正在就診者（需經醫師同意）']) +
+    '<h4>注意事項</h4>' + li(['持續接受療程可使效果維持。建議初期每2至3週一次，之後視膚況每月一次為基準。', '因無提供卸妝時間，請素顏來店（尤其避免眼妝），感謝您的配合。', '如您配戴隱形眼鏡，療程前需摘除，請自備隱形眼鏡保存盒等用品。',
+      '療程後可上妝，但因肌膚處於較敏感狀態，建議隔日再上妝（眼妝當日可上）。本店無提供專屬化妝空間，請使用洗手間整理妝容。']) },
+  { v: 'Procell 臉部', id: 'k_pf', n: 'Procell 臉部', h: ZP +
+    li(['懷孕中、哺乳中、糖尿病患者、血友病患者、免疫功能低下者', '心臟或血管有疾病者（包括服用阿斯匹靈或抗血小板與抗凝血藥物者）', '施術部位有正在治療中的傷口者', '正在使用A酸 Accutane（異維A酸）等青春痘治療藥物者', '濕疹、乾癬、皰疹、感染症等炎症性皮膚病患者', '正在服用消炎藥或類固醇者', '放射線治療中、化療中的人',
+      '乳膠過敏者（乳膠過敏是一種對天然橡膠中含有的乳膠蛋白質的過敏反應）', '金屬過敏者', '酒精過敏者（消毒液）', '極度乾燥肌者', '美容醫療的恢復期中的人（整形、飛梭雷射等）',
+      '注射劑（玻尿酸注射、肉毒桿菌素注射、脂肪填充）後未滿1個月者', '化學換膚或雷射換膚後未滿3週者', '醫療雷射（除斑、拉提、HIFU高密度聚焦式超音波等）後未滿1個月者', '針灸、臉部除毛等之後未滿2週者', '金線 Gold Thread Lift、線性拉提等之後未滿2個月者']) + ZP_TAIL + ZP_PREP +
+    '<p><b>◆7天前起</b></p>' + li(['由於容易出現瘀青的副作用，請避免使用促進血液循環的藥物。', '請避免進行臉部熱蠟除毛、除毛霜、家用除毛器等除毛。']) +
+    '<p><b>◆3～5天前起</b></p>' + li(['請避免使用類視黃醇（Retinoid）A酸、抗菌劑、酸類等刺激性外用藥。']) +
+    '<p><b>◆2天前起</b></p>' + li(['容易出現唇皰疹者，請服用抗病毒藥物。']) +
+    '<p><b>◆預約日24小時前起</b></p>' + li(['請避免曬傷或紫外線對皮膚的傷害。']) +
+    '<p><b>◆預約當天</b></p>' + li(['請於預約時間前自行卸妝、洗臉，並保持素顏到店。由於療程包含眼部周圍，請務必卸除眼妝（卸妝服務需額外收費）。']) +
+    '<p><b>◆術後當天至隔天</b></p>' + li(['術後6～8小時內請避免觸摸臉部，8小時後可進行簡易的臉部保養。24小時內請避免化妝。24小時後即可化妝，但建議盡量延後術後第一次化妝的時間。']) },
+  { v: 'Procell 頭皮', id: 'k_ph', n: 'Procell 頭皮', h: ZP +
+    li(['懷孕中、哺乳中、糖尿病患者、血友病患者、免疫功能低下者', '心臟或血管有疾病者（包括服用阿斯匹靈或抗血小板與抗凝血藥物者）', '植髮手術後，手術部位有正在治療中的傷口者', '在髮際線的部位使用A酸 Accutane（異維A酸）等青春痘治療藥物者', '濕疹、乾癬、皰疹、感染症等炎症性皮膚病患者', '正在服用消炎藥或類固醇者', '放射線治療中、化療中的人',
+      '乳膠過敏者（乳膠過敏是一種對天然橡膠中含有的乳膠蛋白質的過敏反應）', '金屬過敏者', '酒精過敏者（消毒液）', '頭皮、髮際線、施術部位極度乾燥者', '美容醫療、頭部、額頭手術的恢復期中的人（整形、受傷等）',
+      '注射劑（玻尿酸注射、肉毒桿菌素注射、脂肪填充）後未滿1個月者', '化學換膚或雷射換膚後未滿3週者', '醫療雷射（除斑、拉提等）後未滿1個月者', '針灸、臉部除毛等之後未滿2週者', '燙髮、染髮前後10天內（漂髮後未滿1個月）者']) + ZP_TAIL + ZP_PREP +
+    '<p><b>◆7天前起</b></p>' + li(['由於容易出現瘀青的副作用，請避免使用促進血液循環的藥物。']) +
+    '<p><b>◆5天前起</b></p>' + li(['請避免使用類視黃醇（Retinoid）A酸、抗菌劑、酸類等刺激性外用藥。']) +
+    '<p><b>◆2天前起</b></p>' + li(['容易出現唇皰疹者，請服用抗病毒藥物。']) +
+    '<p><b>◆預約日的24小時前</b></p>' + li(['請避免曬傷或紫外線對皮膚的傷害。']) +
+    '<p><b>◆預約當天</b></p>' + li(['洗髮後，請避免使用任何造型品、生髮水或其他頭髮和頭皮產品。<br>＊理想的洗髮時間是術前2小時內。']) +
+    '<p><b>◆術後24小時</b></p>' + li(['為維持施術效果及頭皮恢復，術後24小時內請避免洗頭髮。']) },
+  { v: '松脂皮膚保養', id: 'k_mt', n: '松脂皮膚保養', h: '<p><b>如有以下情況，為了安全起見，我們會請您避免進行松脂皮膚保養，預約前敬請確認。</b></p>' +
+    '<p>1：2週～1個月內曾接受臉部美容療程</p>' + li(['美容雷射', '醫療或美容換膚', '美容整形', '唇部紋繡者（唇部以外可）']) +
+    '<p>2：施術部位有傷口或皮膚疾病且正在治療中者<br>3：對松脂・植物性成分過敏者<br>4：容易出現熱性濕疹等反應者</p>' +
+    '<h4>關於貼膚測試</h4><p>不確定是否對松脂過敏的顧客，需要事先進行貼膚測試。<br>在松脂療程前先來店一次，我們會免費提供貼膚測試用的松脂貼片。</p>' +
+    '<p><b>●第一次來本店的顧客</b><br>→請先來店領取貼膚測試組</p><p><b>●預計以其他項目來店的顧客</b><br>→來店時我們會提供貼膚測試組</p>' +
+    '<p><b>測試步驟如下：</b></p><p>1、將測試用貼片貼在手肘內側等皮膚較柔軟的部位。</p><p>2、3小時後撕下，確認皮膚有無變化。之後請將貼過的部位擦拭乾淨或沖洗乾淨。</p><p>3、24小時後再次確認皮膚狀態。若無異常，即可接受松脂皮膚保養。</p>' },
+  { v: '日式眉毛設計', id: 'k_mayu', n: '日式眉毛設計', h: '<p><b>如有以下情況，為了安全起見，我們會請您暫緩施作，預約前敬請確認。</b></p>' +
+    li(['眉毛周圍有痘痘、傷口等狀況', '正在使用去角質或煥膚類產品', '剛經過強烈日曬（如運動、戶外休閒活動等）。若有強烈日曬的情況，請於日曬後間隔 1～2 週再前來。']) },
+  { v: '法式角蛋白', id: 'k_lash', n: '法式角蛋白', h: '<p><b>如有以下情況，為了安全起見，我們會請您避免進行法式角蛋白，預約前敬請確認。</b></p>' +
+    li(['眼部有疾病者（如青光眼、白內障，或經醫師指示不得進行相關眼部療程者）', '目前有接睫毛者', '三週內曾進行眼線紋繡者', '一個月內曾做過睫毛燙翹者', '睫毛過短、受損嚴重或幾乎脫落']) }
+];
+// 除毛禁忌事項・除毛前確認事項（中国語版）＝画像の案内を文字にした物。除毛前確認事項は男女で違う
+var ZH_SHAVE = '<p>請使用刮鬍刀（如一般超商販售的T字型刮鬍刀／修眉用安全刮刀等），剃毛請以「貼皮剃乾淨、表面不留毛尖，摸起來不刺」為準即可。皮膚表面是平滑的感覺。<br>（看到毛根黑點是正常的，沒有問題喔）</p><p>本店所使用的除毛機器，需在毛髮已刮除後的肌膚狀態下，才能發揮良好的除毛效果。</p>';
+var ZH_HAIR = [
+  { id: 'c1', n: '除毛', t: '禁忌事項', h: '<p>感謝您對本店的除毛服務感興趣。<br>除毛療程有一些禁忌事項。</p><p><b>如有以下情況，為了安全起見，我們會請您避免進行除毛，預約前敬請確認。</b></p>' +
+    '<h4>有以下症狀者</h4><p><b>●皮膚・過敏相關</b></p>' + li(['異位性皮膚炎', '蟹足腫', '皮膚疾病', '紫外線（日光）過敏']) +
+    '<p><b>●血液・免疫</b></p>' + li(['膠原病', '血液疾病', '血友病', '血小板減少症', '糖尿病<br>※糖尿病患者，若主治醫師未禁止您接受美容療程，即可進行除毛。預約時請告知我們。']) +
+    '<p><b>●神經・循環系統</b></p>' + li(['癲癇', '心臟疾病']) },
+  { id: 'c2f', n: '除毛前', t: '確認事項說明', h: '<p>欲除毛的部位需要請您於前一天或當天自行刮除。<br>（僅限背部與私密處的O部位可由本店協助刮）</p>' + ZH_SHAVE },
+  { id: 'c2m', n: '除毛前', t: '確認事項說明', h: '<p>欲除毛的部位需要請您於前一天或當天自行刮除。<br>（背部與私密處的O部位可由本店協助刮除）<br>（VB部位如需協助刮除，可加價 500 元）</p>' + ZH_SHAVE }
+];
+var CHK = JA ? JA_CHK : ZH_CHK, CHK_TXT = CHK.concat(JA ? [JA_HAIR] : ZH_HAIR);   // 今の言葉の確認事項
+function chkOn() { return CHK.filter(function (k) { return st.menu.indexOf(k.v) >= 0; }); }   // 今選んでいるメニューの確認事項
+function chkRows() {   // 脱毛以外のメニューの確認欄を作る（日本語版・中国語版とも）
+  CHK.slice().reverse().forEach(function (k) {
+    var l = document.createElement('label'); l.className = 'chk'; l.id = 'r_' + k.id; l.style.display = 'none';
+    l.innerHTML = '<input type="checkbox" id="' + k.id + '"><span>' + T('我已確認' + k.n + '<span class="nw">事前確認事項</span>', k.n + 'の<span class="nw">事前確認事項を</span><span class="nw">確認しました</span>') +
+      '<br><a href="#" class="see" data-txt="' + k.id + '" data-for="' + k.id + '">' + T('查看確認事項', '確認事項はこちら') + '</a></span>';
+    $('c2row').parentNode.insertBefore(l, $('c2row').nextSibling);
+    $(k.id).addEventListener('change', function () { upd(); });
+  });
+}
 function applyJa() {
   document.documentElement.lang = 'ja';
   document.title = 'Taiwan Tomato ご予約情報の入力';
@@ -532,12 +597,6 @@ function applyJa() {
   document.querySelector('#chkCard .lbl').innerHTML = 'ご確認ください <span class="req">必須</span>';
   var c1 = $('c1').nextElementSibling; c1.innerHTML = '脱毛禁忌事項を確認しました<br><a href="#" class="see" data-txt="c1" data-for="c1">確認事項はこちら</a>';
   $('c2row').style.display = 'none'; $('linksF').style.display = 'none';
-  JA_CHK.slice().reverse().forEach(function (k) {   // 2026-12-24 脱毛以外のメニューの確認欄
-    var l = document.createElement('label'); l.className = 'chk'; l.id = 'r_' + k.id; l.style.display = 'none';
-    l.innerHTML = '<input type="checkbox" id="' + k.id + '"><span>' + k.n + 'の<span class="nw">事前確認事項を</span><span class="nw">確認しました</span><br><a href="#" class="see" data-txt="' + k.id + '" data-for="' + k.id + '">確認事項はこちら</a></span>';
-    $('c2row').parentNode.insertBefore(l, $('c2row').nextSibling);
-    $(k.id).addEventListener('change', function () { upd(); });
-  });
   $('warnF').innerHTML = '⚠️ <span class="nw">生理中・妊娠中・授乳中の方は、</span><wbr><span class="nw">安全のため</span><wbr><span class="nw">VIO脱毛の施術を</span><wbr><span class="nw">お控えいただいております</span>';
   document.querySelector('[data-k=city]').closest('.card').querySelector('.lbl').innerHTML = 'お住まいの都市 <span class="req">必須</span>';
   $('cityPill').querySelector('span').textContent = 'その他：'; $('cityOther').placeholder = '例：台中市';
@@ -572,6 +631,7 @@ function applyJa() {
 var NOT_HAIR = ['Procell 臉部', 'Procell 頭皮', '松脂皮膚保養', '接睫毛', '日式眉毛設計', '水飛梭＋奈米微電流', '法式角蛋白'];
 var st = { gender: [], age: [], menu: [], shave: [], hige: [], tall: [], stuM: [], stuMh: [], stuF: [], stuFs: [], stuFl: [], heiF: [], heiFs: [], heiFl: [], pf: [], mt: [], city: [], src: [], same: [] };
 if (JA) applyJa();
+chkRows();
 
 if (!TOKEN) {
   $('form').style.display = 'none'; $('foot').style.display = 'none'; $('bad').style.display = '';
@@ -628,7 +688,7 @@ function setMenu(g) {
   var M = (g !== '女');   // 2026-12-14 性別をまだ選んでいない時は男性の内容を出す（今は男性から作っているため）
   $('menuM').style.display = M ? '' : 'none';
   $('menuF').style.display = M ? 'none' : '';
-  $('c2link').setAttribute('data-img', M ? 'img/check_m.jpg' : 'img/check_f.jpg');
+  $('c2link').setAttribute('data-txt', M ? 'c2m' : 'c2f');
   // 2026-12-14 「なんで剃毛がないの？」＝男性で行ごと隠していたため、VBO以外を選んだ男性に刮毛の教學が出ていなかった。
   //   → 刮毛の教學は男女とも出す。男性はVIOの教學だけ出さない。
   $('vioF').style.display = M ? 'none' : '';
@@ -879,9 +939,10 @@ function upd() {
   var hair = hairOn();   // 脱毛を1つでも選んだか
   var ks = chkOn();   // 2026-12-24 日本語版＝脱毛以外のメニューの事前確認事項も出す
   $('chkCard').style.display = (hair || ks.length) ? '' : 'none';
-  if (JA) {
-    $('c1').closest('.chk').style.display = hair ? '' : 'none';
-    JA_CHK.forEach(function (k) { $('r_' + k.id).style.display = ks.indexOf(k) >= 0 ? '' : 'none'; });
+  $('c1').closest('.chk').style.display = hair ? '' : 'none';
+  if (!JA) { $('c2row').style.display = hair ? '' : 'none'; $('linksF').style.display = hair ? '' : 'none'; }
+  {
+    CHK.forEach(function (k) { $('r_' + k.id).style.display = ks.indexOf(k) >= 0 ? '' : 'none'; });
   }
   var same = JA && hair;   // 2026-12-16 日本語版の当日施術＝脱毛を選んだ時だけ
   $('sameCard').style.display = same ? '' : 'none';
@@ -910,7 +971,8 @@ function upd() {
     (f.memo ? '\n●備註：' + f.memo : '') +
     '\n●預約日期：' + (di ? di.label : '') + '\n●預約時間：' + f.time + '\n●居住城市：' + f.city +
     '\n●如何知道本店？：' + f.src +
-    (hair ? '\n①除毛禁忌事項：' + (f.c1 ? '已確認' : '') + '\n②除毛前確認事項：' + (f.c2 ? '已確認' : '') : '');
+    (hair ? '\n①除毛禁忌事項：' + (f.c1 ? '已確認' : '') + '\n②除毛前確認事項：' + (f.c2 ? '已確認' : '') : '') +
+    ks.map(function (k) { return '\n●' + k.n + ' 事前確認事項：' + ($(k.id).checked ? '已確認' : ''); }).join('');
   // 未記入の欄（2026-12-14「未記入の場合はそこに戻ればよくない？赤字で未記入って」）
   // 送信を押すまでは印を出さない。押した後は、入れた欄から印が消える。
   // 欄ごとに、その時の状況に合った言い方で出す（2026-12-14「状況に合わせて言い方変えろ」）
@@ -938,10 +1000,10 @@ function upd() {
   if (!f.src) miss.push([K('src'), st.src[0] === '其他' ? T('請填寫如何知道本店的內容', '当店を何で知ったかをご記入ください') : T('請選擇如何知道本店', '当店を何で知ったかを選択してください')]);
   if (same && !f.same) miss.push([K('same'), '当日の脱毛の施術を希望されるか選択してください']);
   if (JA) { if ((hair && !f.c1) || ks.some(function (k) { return !$(k.id).checked; })) miss.push([$('c1'), '確認事項をご確認のうえ、チェックを付けてください']); }
-  else if (!hair) {}
-  else if (!f.c1 && !f.c2) miss.push([$('c1'), '請查看說明並勾選兩項確認事項']);
-  else if (!f.c1) miss.push([$('c1'), '請查看說明並勾選「除毛禁忌事項」']);
-  else if (!f.c2) miss.push([$('c1'), '請查看說明並勾選「除毛前確認事項」']);
+  else {   // 中国語版＝まだチェックの無い確認事項の名前を並べて知らせる
+    var nc = (hair && !f.c1 ? ['除毛禁忌事項'] : []).concat(hair && !f.c2 ? ['除毛前確認事項'] : [], ks.filter(function (k) { return !$(k.id).checked; }).map(function (k) { return k.n + ' 事前確認事項'; }));
+    if (nc.length) miss.push([$('c1'), '請查看確認事項並勾選「' + nc.join('」「') + '」']);
+  }
   missCards = miss.map(function (m) { var c = m[0].closest('.card'); c.setAttribute('data-miss', m[1]); return c; });
   document.querySelectorAll('.card.miss').forEach(function (c) { c.classList.remove('miss'); });
   if (tried) missCards.forEach(function (c) { c.classList.add('miss'); });
@@ -991,15 +1053,15 @@ pop.innerHTML = '<div class="sc"><img id="popImg" alt=""><div class="tx" id="pop
 document.body.appendChild(pop);
 var popFor = '';
 // 2026-12-24 説明・送信前の確認を開いている時にスマホやブラウザの「戻る」を押すと、用紙ごと前の画面へ移っていた。
-//   → 開く時に履歴を1つ足し、「戻る」では重ねた画面だけを閉じる（日本語版）。
-function layerOpen() { if (JA && !(history.state && history.state.layer)) history.pushState({ layer: 1 }, ''); }
-function layerClose() { if (JA && history.state && history.state.layer) history.back(); }
-window.addEventListener('popstate', function () { if (JA) { pop.style.display = 'none'; cf.style.display = 'none'; } });
+//   → 開く時に履歴を1つ足し、「戻る」では重ねた画面だけを閉じる（日本語版・中国語版とも）。
+function layerOpen() { if (!(history.state && history.state.layer)) history.pushState({ layer: 1 }, ''); }
+function layerClose() { if (history.state && history.state.layer) history.back(); }
+window.addEventListener('popstate', function () { pop.style.display = 'none'; cf.style.display = 'none'; });
 Array.prototype.forEach.call(document.querySelectorAll('a.see'), function (a) {
   a.addEventListener('click', function (e) {
     e.preventDefault(); e.stopPropagation();
     popFor = a.getAttribute('data-for');
-    var tx = a.getAttribute('data-txt'), it = tx && JA_CHK.concat(JA_HAIR).filter(function (k) { return k.id === tx; })[0];
+    var tx = a.getAttribute('data-txt'), it = tx && CHK_TXT.filter(function (k) { return k.id === tx; })[0];
     $('popImg').style.display = it ? 'none' : ''; $('popTxt').style.display = it ? '' : 'none';
     if (it) $('popTxt').innerHTML = '<h3>' + it.n + '<br>' + (it.t || '事前確認事項') + '</h3>' + it.h;
     else $('popImg').src = a.getAttribute('data-img');
@@ -1022,7 +1084,7 @@ function saveForm() {
     var o = { at: Date.now(), st: st, v: {} };
     ['name', 'phone', 'memo', 'srcOther', 'cityOther', 'dm', 'dd', 'oh', 'om'].forEach(function (i) { o.v[i] = $(i).value; });
     o.v.c1 = $('c1').checked; o.v.c2 = $('c2').checked;
-    if (JA) JA_CHK.forEach(function (k) { o.v[k.id] = $(k.id).checked; });
+    CHK.forEach(function (k) { o.v[k.id] = $(k.id).checked; });
     localStorage.setItem(SAVE_KEY, JSON.stringify(o));
   } catch (e) {}
 }
@@ -1046,7 +1108,7 @@ function loadForm() {
   if (o.v.oh) $('oh').value = o.v.oh;
   if (o.v.om) $('om').value = o.v.om;
   $('c1').checked = !!o.v.c1; $('c2').checked = !!o.v.c2;
-  if (JA) JA_CHK.forEach(function (k) { $(k.id).checked = !!o.v[k.id]; });
+  CHK.forEach(function (k) { $(k.id).checked = !!o.v[k.id]; });
   ['M', 'F'].forEach(function (g) { if (document.querySelector('#other' + g + ' .chip.on')) $('other' + g).style.display = ''; });   // 2026-12-15 選んである部位が隠れたままにならないように
   moreLabel();
 }
