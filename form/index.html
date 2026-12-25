@@ -396,6 +396,8 @@
 var RECEIVER = 'https://script.google.com/macros/s/AKfycbyrRvbimcqOJCEjyfh8PNwXOURBScZNZeAzuj3Unn8oTgszj6rAt5poN-k74NksA3ou/exec';
 var DONE_PING = 'https://img.staaa.jp/n';
 var TOKEN = (location.search.match(/[?&]t=([a-z0-9]{12})(?:&|$)/) || [])[1] || '';
+// 2026-12-25 スタッフに見せるサンプル（form/sample/ から開く）。番号の付いたお客様のリンクでは絶対に働かない。送信を押してもどこにも送らない
+var SAMPLE = !TOKEN && /[?&]sample=1(?:&|$)/.test(location.search);
 var WD = ['日', '一', '二', '三', '四', '五', '六'];
 var CLOSED = [0, 1];   // 週日・週一公休（共通\business_day.py と同じ）
 var $ = function (id) { return document.getElementById(id); };
@@ -634,7 +636,13 @@ var st = { gender: [], age: [], menu: [], shave: [], hige: [], tall: [], stuM: [
 if (JA) applyJa();
 chkRows();
 
-if (!TOKEN) {
+if (SAMPLE) {
+  var sb = document.createElement('div');
+  sb.style.cssText = 'position:sticky;top:0;z-index:5;background:#fff3cd;color:#7a5200;text-align:center;font-size:14px;font-weight:700;line-height:1.5;padding:9px 12px';
+  sb.innerHTML = T('這是範例頁面，<span style="white-space:nowrap">按下送出也不會送到店裡</span>', 'スタッフ確認用のサンプルです。<span style="white-space:nowrap">送信しても、お店には届きません</span>');
+  document.body.insertBefore(sb, document.body.firstChild);
+}
+if (!TOKEN && !SAMPLE) {
   $('form').style.display = 'none'; $('foot').style.display = 'none'; $('bad').style.display = '';
 }
 
@@ -1030,12 +1038,12 @@ $('cfGo').addEventListener('click', function () {
   cf.style.display = 'none'; layerClose();
   var b = $('send');
   b.disabled = true; b.textContent = T('傳送中…', '送信中…');
-  fetch(RECEIVER, { method: 'POST', body: JSON.stringify({ a: 'put', t: TOKEN, f: data() }) })
-    .then(function (r) { return r.json(); })
+  (SAMPLE ? Promise.resolve({ ok: 1 }) : fetch(RECEIVER, { method: 'POST', body: JSON.stringify({ a: 'put', t: TOKEN, f: data() }) })
+    .then(function (r) { return r.json(); }))
     .then(function (r) {
       if (r && r.ok) {
         // 2026-12-24 送り終わったことだけを知らせる（中身は付けない）。届かなくても受付はできている
-        try { fetch(DONE_PING, { mode: 'no-cors', cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer', keepalive: true }).catch(function () {}); } catch (e) {}
+        if (!SAMPLE) try { fetch(DONE_PING, { mode: 'no-cors', cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer', keepalive: true }).catch(function () {}); } catch (e) {}
         $('form').style.display = 'none'; $('foot').style.display = 'none'; $('done').style.display = '';
         try { localStorage.removeItem(SAVE_KEY); } catch (e) {}
         window.scrollTo(0, 0);
