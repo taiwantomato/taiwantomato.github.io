@@ -55,6 +55,10 @@
   .pillin .x{background:#138a43;color:#fff;padding:7px 12px}   /* 2026-12-15 「✕より取消しボタンがいい」 */
   /* 2026-12-15 「其他はNailの右」＝この行は折り返さない（スマホの幅でも4つ1行に収める） */
   .chips+.chips{margin-top:8px}   /* 2026-12-15 「上下つまりすぎ」＝行を分けた選択肢の間も、行の中と同じ8pxあける */
+  .aibox{background:rgba(255,255,255,.16);border-radius:14px;padding:10px 12px 12px;margin:8px 0 0}
+  .aibox+.chips{margin-top:8px}   /* 2026-12-28 AIの種類が閉じている時も、下の行との間をほかの行と同じ8pxあける */
+  .aibox .q{font-size:14px;font-weight:700;margin-bottom:8px}
+  .aibox .chip{font-size:14px;padding:8px 12px}
   .chips.row1{flex-wrap:nowrap;gap:6px}
   .chips.row1 .chip{font-size:14px;padding:8px 9px;white-space:nowrap}
   @media (max-width:390px){.chips.row1{gap:5px}.chips.row1 .chip{font-size:13px;padding:8px 7px}}
@@ -365,8 +369,8 @@
     <div class="lbl">如何知道本店？ <span class="req">必填</span></div>
     <!-- 2026-12-15 「網路搜尋・美甲・其他は三行目（Hua Nail）。其他を押したら内容記入欄を出す」 -->
     <div class="chips row1" data-k="src" data-single><div class="chip">Instagram廣告</div><div class="chip">LINE廣告</div><div class="chip">Google Maps</div></div>
-    <div class="chips row1" data-k="src" data-single><div class="chip">網路搜尋</div><div class="chip">朋友介紹</div><div class="chip">路過</div><div class="chip">住在附近</div></div>
-    <div class="chips row1" data-k="src" data-single><div class="chip">Threads</div><div class="chip">美甲（Hua Nail）</div><div class="chip" data-v="其他">其他</div><div class="pillin" id="srcPill"><span>其他：</span><input type="text" id="srcOther" maxlength="30" placeholder="請填寫"><button type="button" class="ok">確定</button><button type="button" class="x">取消</button></div></div>
+    <div class="chips row1" data-k="src" data-single><div class="chip">網路搜尋</div><div class="chip">AI搜尋</div><div class="chip">朋友介紹</div><div class="chip">路過</div></div>
+    <div class="chips row1" data-k="src" data-single><div class="chip">住在附近</div><div class="chip">Threads</div><div class="chip">美甲（Hua Nail）</div><div class="chip" data-v="其他">其他</div><div class="pillin" id="srcPill"><span>其他：</span><input type="text" id="srcOther" maxlength="30" placeholder="請填寫"><button type="button" class="ok">確定</button><button type="button" class="x">取消</button></div></div>
   </div>
 
 
@@ -607,7 +611,7 @@ function applyJa() {
   var srcCard = document.querySelector('[data-k=src]').closest('.card');
   srcCard.querySelectorAll('.chips[data-k=src]').forEach(function (r) { r.parentNode.removeChild(r); });
   srcCard.querySelector('.lbl').innerHTML = '当店を何で知りましたか？ <span class="req">必須</span>';
-  var rows = [['インスタ広告', 'LINE広告', 'グーグル広告'], ['Google Maps', 'ネット検索', 'ブログ'], ['友人の紹介', '通りがかり', '近所に住んでいる'], ['Threads', 'ネイル（Hua Nail）']];
+  var rows = [['インスタ広告', 'LINE広告', 'グーグル広告'], ['Google Maps', 'ネット検索', 'AI検索', 'ブログ'], ['友人の紹介', '通りがかり', '近所に住んでいる'], ['Threads', 'ネイル（Hua Nail）']];
   rows.forEach(function (r, i) {
     var d = document.createElement('div'); d.className = 'chips row1'; d.setAttribute('data-k', 'src'); d.setAttribute('data-single', '');
     d.innerHTML = r.map(function (t) { return '<div class="chip">' + t + '</div>'; }).join('') +
@@ -632,9 +636,26 @@ function applyJa() {
 }
 // 脱毛ではない施術（これだけを選んだ時は「請確認以下事項」を出さない・2026-12-15）
 var NOT_HAIR = ['Procell 臉部', 'Procell 頭皮', '松脂皮膚保養', '接睫毛', '日式眉毛設計', '水飛梭＋奈米微電流', '法式角蛋白'];
-var st = { gender: [], age: [], menu: [], shave: [], hige: [], tall: [], stuM: [], stuMh: [], stuF: [], stuFs: [], stuFl: [], heiF: [], heiFs: [], heiFl: [], pf: [], mt: [], city: [], src: [], same: [] };
+var st = { gender: [], age: [], menu: [], shave: [], hige: [], tall: [], stuM: [], stuMh: [], stuF: [], stuFs: [], stuFl: [], heiF: [], heiFs: [], heiFl: [], pf: [], mt: [], city: [], src: [], ai: [], same: [] };
 if (JA) applyJa();
 chkRows();
+// 2026-12-28 「AI検索」を押すと、すぐ下にAIの種類が出る（日本語版・中国語版とも同じ物をここで作る）
+var AI_SRC = T('AI搜尋', 'AI検索'), AI_ETC = '其他・不清楚';
+(function () {
+  var c = Array.prototype.filter.call(document.querySelectorAll('.chips[data-k=src] .chip'), function (x) { return val(x) === AI_SRC; })[0];
+  var d = document.createElement('div'); d.id = 'aiBox'; d.className = 'aibox'; d.style.display = 'none';
+  d.innerHTML = '<div class="q">' + T('請選擇AI的種類', 'AIの種類を選択してください') + '</div><div class="chips" data-k="ai" data-single>' +
+    ['ChatGPT', 'Gemini', 'Claude', 'Grok', 'Perplexity', 'Copilot'].map(function (t) { return '<div class="chip">' + t + '</div>'; }).join('') +
+    '<div class="chip" data-v="' + AI_ETC + '">' + T(AI_ETC, 'その他・わからない') + '</div></div>';
+  c.parentNode.parentNode.insertBefore(d, c.parentNode.nextSibling);
+})();
+// AIの種類が出ている間は、その下の選択肢（友人の紹介 など）を隠す
+function aiRows() {
+  var on = st.src[0] === AI_SRC;
+  $('aiBox').style.display = on ? '' : 'none';
+  for (var e = $('aiBox').nextElementSibling; e; e = e.nextElementSibling) e.style.display = on ? 'none' : '';
+  if (!on) clearK('ai');
+}
 
 if (SAMPLE) {
   var sb = document.createElement('div');
@@ -713,10 +734,12 @@ document.querySelectorAll('.chips').forEach(function (g) {
     c.addEventListener('click', function () {
       var v = c.getAttribute('data-v') || c.textContent;
       if (single && PLAN_NEED[k] && c.classList.contains('on')) { clearK(k); upd(); return; }   // 2026-12-15 選び済みの方案をもう一度押す＝選び直し
+      if (k === 'src' && v === AI_SRC && c.classList.contains('on')) { clearK('src'); aiRows(); upd(); return; }   // もう一度押す＝取り消して、下の選択肢を戻す
       if (single) {
         document.querySelectorAll('.chips[data-k=' + k + '] .chip').forEach(function (x) { x.classList.remove('on'); });
         st[k] = [v]; c.classList.add('on');
         if (k === 'gender') setMenu(v);
+        if (k === 'src') aiRows();
       } else {
         c.classList.toggle('on');
         if (k === 'hige') {
@@ -771,6 +794,7 @@ function stuItem() {
 //   確定で閉じて「其他：◯◯」のボタンに戻る。✕で取り消し。書いた内容は確定を押さなくても使う（押し忘れで消えないように）。
 function otherChip(k) { return document.querySelector('.chips[data-k=' + k + '] .chip[data-v="其他"]'); }
 function otherVal(k) {
+  if (k === 'src' && st.src[0] === AI_SRC) return !st.ai[0] ? '' : st.ai[0] === AI_ETC ? AI_SRC : AI_SRC + '（' + st.ai[0] + '）';
   if (st[k][0] !== '其他') return st[k][0] || '';
   var v = $(k + 'Other').value.trim();
   return v ? T('其他：', 'その他：') + v : '';
@@ -1006,7 +1030,7 @@ function upd() {
   if (hige && !st.hige.length) miss.push([K('hige'), T('請選擇鬍鬚除毛的範圍', '髭脱毛の範囲を選択してください')]);
   if (tall && !f.tall) miss.push([K('tall'), T('請選擇身高是否180公分以上', '身長が180cm以上かどうかを選択してください')]);
   if (!f.city) miss.push([K('city'), st.city[0] === '其他' ? T('請填寫居住城市', 'お住まいの都市をご記入ください') : T('請選擇居住城市', 'お住まいの都市を選択してください')]);
-  if (!f.src) miss.push([K('src'), st.src[0] === '其他' ? T('請填寫如何知道本店的內容', '当店を何で知ったかをご記入ください') : T('請選擇如何知道本店', '当店を何で知ったかを選択してください')]);
+  if (!f.src) miss.push([K('src'), st.src[0] === AI_SRC ? T('請選擇AI的種類', 'AIの種類を選択してください') : st.src[0] === '其他' ? T('請填寫如何知道本店的內容', '当店を何で知ったかをご記入ください') : T('請選擇如何知道本店', '当店を何で知ったかを選択してください')]);
   if (same && !f.same) miss.push([K('same'), '当日の脱毛の施術を希望されるか選択してください']);
   if (JA) { if ((hair && !f.c1) || ks.some(function (k) { return !$(k.id).checked; })) miss.push([$('c1'), '確認事項をご確認のうえ、チェックを付けてください']); }
   else {   // 中国語版＝まだチェックの無い確認事項の名前を並べて知らせる
